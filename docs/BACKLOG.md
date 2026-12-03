@@ -253,3 +253,9 @@ built and rolled manually; Dependabot (docker) now flags base-image updates, but
 after a newer one ships.
 
 **Status.** Fixed; refresh re-run after both fixes (see `docs/deps-security-refresh-2026-11.md`).
+
+**Follow-up (Dec 2026).** Runner base moved to Ubuntu 26.04 LTS as `ciq-vnet-runner:v3`
+(`libicu78`). Its GNU tar needs the `openat2` syscall (Linux 5.6+), which the ACR Tasks build host
+(kernel 5.4) lacks, so the Dockerfile extracts the runner with Python's `tarfile`. The Container
+Apps runtime kernel (6.6) is unaffected. Dependabot is told to ignore non-LTS Ubuntu releases; it
+had proposed 25.10, which reached end of life in July 2026.

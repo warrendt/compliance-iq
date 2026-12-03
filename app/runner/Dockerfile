@@ -20,12 +20,14 @@
 # deregisters and exits. Nothing persists between runs, and no idle runner sits
 # holding a live registration waiting to be used by something else.
 
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ARG RUNNER_VERSION=2.338.2
 ENV DEBIAN_FRONTEND=noninteractive
 
-# libicu74 is not optional -- the runner is .NET and fails at startup without it.
+# libicu is not optional -- the runner is .NET and fails at startup without it.
+# The package name tracks the ICU major version, so it changes with each Ubuntu
+# release (24.04: libicu74, 26.04: libicu78).
 RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends \
@@ -33,7 +35,7 @@ RUN apt-get update \
       curl \
       git \
       jq \
-      libicu74 \
+      libicu78 \
       python3 \
       python3-pip \
       python3-venv \
@@ -49,7 +51,7 @@ RUN useradd -m -s /bin/bash runner \
  && mkdir -p /actions-runner \
  && chown runner:runner /actions-runner
 
-# Ubuntu 24.04 marks the system Python as externally managed (PEP 668), so a
+# Ubuntu marks the system Python as externally managed (PEP 668), so a
 # bare `python3 -m pip install` in a workflow step fails. Give the runner its
 # own venv first on PATH; workflow steps keep calling python3 unchanged.
 RUN python3 -m venv /opt/venv \
@@ -59,9 +61,12 @@ ENV PATH="/opt/venv/bin:${PATH}"
 USER runner
 WORKDIR /actions-runner
 
+# Extracted with Python rather than tar: Ubuntu 26.04's GNU tar needs the
+# openat2 syscall (Linux 5.6+), and the ACR Tasks build host runs kernel 5.4,
+# where every nested mkdir fails with "Function not implemented".
 RUN curl -fsSL -o runner.tar.gz \
       "https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz" \
- && tar xzf runner.tar.gz \
+ && python3 -c "import tarfile; tarfile.open('runner.tar.gz').extractall(filter='data')" \
  && rm runner.tar.gz
 
 COPY --chown=runner:runner entrypoint.sh /actions-runner/entrypoint.sh
