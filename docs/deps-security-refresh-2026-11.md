@@ -11,7 +11,7 @@ flowchart LR
     BE[backend<br/>python:3.14-slim-trixie<br/>venv · non-root uid 10001]
     FE[frontend<br/>python:3.14-slim-trixie<br/>nginx 1.31 mainline · non-root uid 1000]
     WS[website<br/>nginx:1.31-alpine]
-    RN[vnet runner<br/>ubuntu:24.04 · runner 2.338.2]
+    RN[vnet runner<br/>ubuntu:26.04 · runner 2.338.2]
   end
   DB[Dependabot<br/>pip · docker · actions] -. weekly PRs .-> Images
   CI[GitHub Actions<br/>Python 3.14 · latest action majors] --> BE & FE
@@ -25,7 +25,7 @@ flowchart LR
 | Frontend base / nginx | `python:3.11-slim`, Debian nginx package | nginx.org mainline 1.31.x (key fingerprint-verified, apt-pinned), `server_tokens off` |
 | Streamlit | 1.37.0 | 1.67.0 |
 | Website | `nginx:alpine` (floating) | `nginx:1.31-alpine` |
-| Runner | ubuntu 22.04, runner 2.336.0 | ubuntu 24.04, runner 2.338.2, venv on PATH (PEP 668) |
+| Runner | ubuntu 22.04, runner 2.336.0 | ubuntu 26.04 LTS (Dec 2026; was 24.04), runner 2.338.2, venv on PATH (PEP 668) |
 | Telemetry | opencensus (deprecated) | `microsoft-opentelemetry` 1.6.0 distro |
 | Actions | checkout v4, setup-python v5, upload v4, download v4, azure/login v2, create-pull-request v6 | v7, v7, v7, v8, v3, v8 |
 

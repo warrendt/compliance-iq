@@ -27,6 +27,13 @@ updates:
       - /website
     schedule:
       interval: weekly
+    # The runner stays on Ubuntu LTS (even-year .04). Interim releases (.10 and
+    # odd-year .04) reach end of life after nine months.
+    ignore:
+      - dependency-name: ubuntu
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: ubuntu
+        versions: ["27.x", "29.x", "31.x"]
 
   - package-ecosystem: github-actions
     directory: /
