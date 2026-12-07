@@ -63,9 +63,11 @@ Every page includes the Google Analytics 4 tag (`G-C453L0BSD0`) at the top of
 `<head>`. **Add it to any new page.** The measurement ID is public by design.
 
 Server-side request logs also reach Log Analytics through the Container Apps
-environment (`ContainerAppConsoleLogs_CL`, nginx access log format). Those
-logs show the ingress address rather than the visitor's IP, so use GA4 for
-audience, geography and engagement.
+environment via Azure Monitor Diagnostic Settings (`ContainerAppConsoleLogs`,
+nginx access log format; historical records prior to the Azure Monitor logging
+cutover remain in `ContainerAppConsoleLogs_CL`). Those logs show the ingress
+address rather than the visitor's IP, so use GA4 for audience, geography and
+engagement.
 
 ## Run locally
 
