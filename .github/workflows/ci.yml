@@ -68,7 +68,10 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/app/backend
         run: |
-          python -m pytest app/tests/test_subnets_have_nsgs.py --noconftest -v
+          python -m pytest \
+            app/tests/test_subnets_have_nsgs.py \
+            app/tests/test_container_apps_logging_iac.py \
+            --noconftest -v
 
       # Provisioning on every merge to main created duplicate live resources
       # (run 31303805011). These assert the guards that prevent it are present
