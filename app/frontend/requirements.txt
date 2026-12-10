@@ -3,14 +3,14 @@
 # upgrades. Streamlit upgrades need a visual check: utils/theme.py styles
 # Streamlit's internal data-testid selectors (docs/visual-design-system.md).
 
-streamlit==1.67.0
+streamlit==1.68.0
 
 # Data processing (spreadsheet upload / export)
-pandas==3.1.1
+pandas==3.1.2
 openpyxl==3.1.5
 
 # Backend API client
-httpx==0.28.1
+httpx==0.29.0
 
 # Entra ID sign-in
 msal==1.39.0
