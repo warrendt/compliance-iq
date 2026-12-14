@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-30T12:58:41.625464+00:00",
+  "generated_at": "2026-12-14T18:35:26.016385+00:00",
   "source": "az",
   "api_version": "2023-04-01",
-  "count": 2542,
+  "count": 2531,
   "definitions": [
     {
       "name": "0015ea4d-51ff-4ce3-8d8c-f3f8f0179a56",
@@ -904,20 +904,6 @@
       "required_parameters": {},
       "allowed_effects": [
         "Manual",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "0564d078-92f5-4f97-8398-b9f58a51f70b",
-      "display_name": "Private endpoint should be enabled for PostgreSQL servers",
-      "description": "Private endpoint connections enforce secure communication by enabling private connectivity to Azure Database for PostgreSQL. Configure a private endpoint connection to enable access to traffic coming only from known networks and prevent access from all other IP addresses, including within Azure.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
         "Disabled"
       ]
     },
@@ -2210,8 +2196,8 @@
     },
     {
       "name": "0cfd954d-079f-447f-91bf-89889e9d1de0",
-      "display_name": "[Preview]: Azure AI Services RAI policies should enforce egress baseline and endpoint restrictions",
-      "description": "Require present RAI egress policies to use enforced runtime mode, default deny, permitted FQDN actions, and source host/path scopes that are explicitly permitted and not denied. Does not validate rewrite targets or header credentials.",
+      "display_name": "[Preview]: Microsoft Foundry hosted agent network guardrails should enforce baseline and endpoint restrictions",
+      "description": "Check network guardrail configuration when a Responsible AI (RAI) policy resource is created or updated. If egress settings are present, require Enforced runtime mode, default Deny, fully qualified domain name (FQDN) rules, allowed actions, and permitted source host/path scopes without denied overlap. Does not require egress settings or agent attachment, or check rewrite destinations or header credentials. Azure Policy Audit/Deny does not change the guardrail's runtime mode.",
       "category": "Cognitive Services",
       "mode": "All",
       "effect": "Audit",
@@ -4395,20 +4381,6 @@
       "display_name": "Storage accounts should use private link (excluding storage accounts managed by Azure Red Hat OpenShift)",
       "description": "Azure Private Link lets you connect your virtual network to Azure services without a public IP address at the source or destination. The Private Link platform handles the connectivity between the consumer and services over the Azure backbone network. By mapping private endpoints to your storage account, data leakage risks are reduced. Learn more about private links at - https://aka.ms/azureprivatelinkoverview. Storage accounts in resource groups managed by ARO are excluded from evaluation.",
       "category": "Storage",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "18adea5e-f416-4d0f-8aa8-d24321e3e274",
-      "display_name": "PostgreSQL servers should use customer-managed keys to encrypt data at rest",
-      "description": "Use customer-managed keys to manage the encryption at rest of your PostgreSQL servers. By default, the data is encrypted at rest with service-managed keys, but customer-managed keys are commonly required to meet regulatory compliance standards. Customer-managed keys enable the data to be encrypted with an Azure Key Vault key created and owned by you. You have full control and responsibility for the key lifecycle, including rotation and management.",
-      "category": "SQL",
       "mode": "Indexed",
       "effect": "AuditIfNotExists",
       "requires_parameters": false,
@@ -6619,21 +6591,6 @@
       ]
     },
     {
-      "name": "24fba194-95d6-48c0-aea7-f65bf859c598",
-      "display_name": "Infrastructure encryption should be enabled for Azure Database for PostgreSQL servers",
-      "description": "Enable infrastructure encryption for Azure Database for PostgreSQL servers to have higher level of assurance that the data is secure. When infrastructure encryption is enabled, the data at rest is encrypted twice using FIPS 140-2 compliant Microsoft managed keys",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "Audit",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "Audit",
-        "Deny",
-        "Disabled"
-      ]
-    },
-    {
       "name": "2514263b-bc0d-4b06-ac3e-f262c0979018",
       "display_name": "Immutability must be enabled for backup vaults",
       "description": "This policy audits if the immutable vaults property is enabled for Backup vaults in the scope. This helps protect your backup data from being deleted before its intended expiry. Learn more at https://aka.ms/AB-ImmutableVaults.",
@@ -7170,6 +7127,21 @@
       ]
     },
     {
+      "name": "28ac7e41-28d9-425f-9659-3e127cbc2eb4",
+      "display_name": "[Preview]: Microsoft Foundry projects should only allow approved tools",
+      "description": "Protects Microsoft Foundry projects by requiring default-deny tool controls and limiting allowed tool types, MCP endpoints, and MCP connectors to values approved by your organization.",
+      "category": "Cognitive Services",
+      "mode": "Indexed",
+      "effect": "Audit",
+      "requires_parameters": false,
+      "required_parameters": {},
+      "allowed_effects": [
+        "Audit",
+        "Deny",
+        "Disabled"
+      ]
+    },
+    {
       "name": "28b0b1e5-17ba-4963-a7a4-5a1ab4400a0b",
       "display_name": "Configure Azure SQL Server to disable public network access",
       "description": "Disabling the public network access property shuts down public connectivity such that Azure SQL Server can only be accessed from a private endpoint. This configuration disables the public network access for all databases under the Azure SQL Server.",
@@ -7322,6 +7294,25 @@
       ]
     },
     {
+      "name": "295d6c26-bbfe-4c75-9507-b36191666f27",
+      "display_name": "[Preview]: Azure SQL Database geo-replication links should use allowed partner locations",
+      "description": "Help meet data residency requirements by identifying Azure SQL Database geo-replication links whose partner location is outside the allowed locations. Partner locations are evaluated on both primary and secondary links, including links created without a failover group. Links without a partner location are not evaluated. Assigning the separate failover-group location policy may report the same replication relationship twice.",
+      "category": "Sovereignty",
+      "mode": "All",
+      "effect": "Audit",
+      "requires_parameters": true,
+      "required_parameters": {
+        "allowedPartnerLocations": {
+          "type": "Array",
+          "description": "The list of allowed partner locations for Azure SQL Database geo-replication links."
+        }
+      },
+      "allowed_effects": [
+        "Audit",
+        "Disabled"
+      ]
+    },
+    {
       "name": "295fc8b1-dc9f-4f53-9c61-3f313ceab40a",
       "display_name": "Service Bus Premium namespaces should use a customer-managed key for encryption",
       "description": "Azure Service Bus supports the option of encrypting data at rest with either Microsoft-managed keys (default) or customer-managed keys. Choosing to encrypt data using customer-managed keys enables you to assign, rotate, disable, and revoke access to the keys that Service Bus will use to encrypt data in your namespace. Note that Service Bus only supports encryption with customer-managed keys for premium namespaces.",
@@ -7351,8 +7342,8 @@
     },
     {
       "name": "29be091c-88f9-419b-8ad9-82ce5dc452d3",
-      "display_name": "[Preview]: Azure AI Services RAI egress headers should use safe operations, references, and HTTPS",
-      "description": "Require safe header operations, reference-based header values, valid secret or managed identity references, and HTTPS for credential-bearing RAI egress rewrites. Does not validate runtime mode or network destination restrictions.",
+      "display_name": "[Preview]: Microsoft Foundry hosted agent network guardrail headers should use safe operations, references, and HTTPS",
+      "description": "Check outbound request headers when a Responsible AI (RAI) policy resource is created or updated. Require supported header operations and secret or managed identity references instead of literal injected values. Managed identity references must specify a token resource. Rewrite rules that set or insert headers must explicitly use HTTPS. Does not require egress settings or agent attachment, or check runtime mode or destination restrictions.",
       "category": "Cognitive Services",
       "mode": "All",
       "effect": "Audit",
@@ -8277,6 +8268,25 @@
       "required_parameters": {},
       "allowed_effects": [
         "Mutate",
+        "Disabled"
+      ]
+    },
+    {
+      "name": "2fec8fc1-07d3-4ee9-894c-7bb9950afaed",
+      "display_name": "[Preview]: Azure AI Document Intelligence replica locations should use allowed locations",
+      "description": "Restrict Azure AI Document Intelligence multi-region replica locations to approved regions to meet data residency and sovereignty requirements. This policy evaluates locations configured in the account's multi-region settings and does not evaluate the account's primary location.",
+      "category": "Sovereignty",
+      "mode": "Indexed",
+      "effect": "Audit",
+      "requires_parameters": true,
+      "required_parameters": {
+        "allowedReplicaLocations": {
+          "type": "Array",
+          "description": "The list of locations where Azure AI Document Intelligence replicas are allowed."
+        }
+      },
+      "allowed_effects": [
+        "Audit",
         "Disabled"
       ]
     },
@@ -10180,20 +10190,6 @@
       ]
     },
     {
-      "name": "3c14b034-bcb6-4905-94e7-5b8e98a47b65",
-      "display_name": "PostgreSQL server should use a virtual network service endpoint",
-      "description": "Virtual network based firewall rules are used to enable traffic from a specific subnet to Azure Database for PostgreSQL while ensuring the traffic stays within the Azure boundary. This policy provides a way to audit if the Azure Database for PostgreSQL has virtual network service endpoint being used.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
       "name": "3c25d50c-bd5a-4f98-a0de-2495e000cfa7",
       "display_name": "Enable logging by category group for microsoft.openenergyplatform/energyservices to Storage",
       "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to a Storage Account for microsoft.openenergyplatform/energyservices.",
@@ -10482,30 +10478,6 @@
       "required_parameters": {},
       "allowed_effects": [
         "DeployIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "3d7d0cc7-bd72-4f41-bf55-0be57faa3883",
-      "display_name": "Enable logging by category group for microsoft.dbforpostgresql/servers to Event Hub",
-      "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to an Event Hub for microsoft.dbforpostgresql/servers.",
-      "category": "Monitoring",
-      "mode": "Indexed",
-      "effect": "DeployIfNotExists",
-      "requires_parameters": true,
-      "required_parameters": {
-        "eventHubAuthorizationRuleId": {
-          "type": "String",
-          "description": "Event Hub Authorization Rule Id - the authorization rule needs to be at Event Hub namespace level. e.g. /subscriptions/{subscription Id}/resourceGroups/{resource group}/providers/Microsoft.EventHub/namespaces/{Event Hub namespace}/authorizationrules/{authorization rule}"
-        },
-        "resourceLocation": {
-          "type": "String",
-          "description": "Resource Location must be in the same location as the Event Hub Namespace."
-        }
-      },
-      "allowed_effects": [
-        "DeployIfNotExists",
-        "AuditIfNotExists",
         "Disabled"
       ]
     },
@@ -12293,20 +12265,6 @@
       "allowed_effects": [
         "Audit",
         "Deny",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "48af4db5-9b8b-401c-8e74-076be876a430",
-      "display_name": "Geo-redundant backup should be enabled for Azure Database for PostgreSQL",
-      "description": "Azure Database for PostgreSQL allows you to choose the redundancy option for your database server. It can be set to a geo-redundant backup storage in which the data is not only stored within the region in which your server is hosted, but is also replicated to a paired region to provide recovery option in case of a region failure. Configuring geo-redundant storage for backup is only allowed during server create.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "Audit",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "Audit",
         "Disabled"
       ]
     },
@@ -14121,20 +14079,6 @@
       ]
     },
     {
-      "name": "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
-      "display_name": "Connection throttling should be enabled for PostgreSQL database servers",
-      "description": "This policy helps audit any PostgreSQL databases in your environment without Connection throttling enabled. This setting enables temporary connection throttling per IP for too many invalid password login failures.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
       "name": "5360664a-5821-4f43-8988-3f0ed8f3f8a5",
       "display_name": "Enable logging by category group for microsoft.networkanalytics/dataproducts to Event Hub",
       "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to an Event Hub for microsoft.networkanalytics/dataproducts.",
@@ -14328,7 +14272,7 @@
       "description": "This policy definition blocks resource create and update operations when the caller is not authenticated via MFA. For more information, visit https://aka.ms/mfaforazure.",
       "category": "System Policy",
       "mode": "All",
-      "effect": "Audit",
+      "effect": "Deny",
       "requires_parameters": false,
       "required_parameters": {},
       "allowed_effects": [
@@ -17074,8 +17018,8 @@
     },
     {
       "name": "64a15c51-9797-4d6b-93a5-16b19e7de23b",
-      "display_name": "[Preview]: Azure AI Services RAI policy rewrites should target permitted destinations",
-      "description": "Require explicit and inherited RAI egress rewrite targets to use valid host and path syntax, remain within permitted destination scopes, and avoid denied destinations. Does not validate source endpoint restrictions or header credentials.",
+      "display_name": "[Preview]: Microsoft Foundry hosted agent network guardrail rewrites should target permitted destinations",
+      "description": "Check rewrite destinations when a Responsible AI (RAI) policy resource is created or updated. A Rewrite action changes an outbound request's destination. Its target host/path, including values inherited from the rule's source match, must use valid syntax, stay within permitted destinations, and avoid denied overlap. Does not require egress settings or agent attachment, or check source endpoints or header credentials.",
       "category": "Cognitive Services",
       "mode": "All",
       "effect": "Audit",
@@ -17799,30 +17743,6 @@
           "description": "A semicolon-separated list of members that should be excluded in the Administrators local group. Ex: Administrator; myUser1; myUser2"
         }
       }
-    },
-    {
-      "name": "69d4fcec-8426-426a-ad48-439fd3b14e9e",
-      "display_name": "Enable logging by category group for microsoft.dbforpostgresql/servers to Storage",
-      "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to a Storage Account for microsoft.dbforpostgresql/servers.",
-      "category": "Monitoring",
-      "mode": "Indexed",
-      "effect": "DeployIfNotExists",
-      "requires_parameters": true,
-      "required_parameters": {
-        "resourceLocation": {
-          "type": "String",
-          "description": "Resource Location must be in the same location as the Storage Account."
-        },
-        "storageAccount": {
-          "type": "String",
-          "description": "Full path (resourceId) to the storage account."
-        }
-      },
-      "allowed_effects": [
-        "DeployIfNotExists",
-        "AuditIfNotExists",
-        "Disabled"
-      ]
     },
     {
       "name": "69d90ee6-9f9f-262a-2038-d909fb4e5723",
@@ -25884,6 +25804,21 @@
       ]
     },
     {
+      "name": "9e03def6-ebb6-45d8-bd40-ba0fa7aec151",
+      "display_name": "[Preview]: Azure Red Hat OpenShift hosted control plane clusters should use customer-managed keys to encrypt data at rest",
+      "description": "Use customer-managed keys to manage encryption at rest for Azure Red Hat OpenShift hosted control plane clusters and their node pools. Clusters must encrypt etcd data using a Key Management Service (KMS) key that you control in Azure Key Vault, and node pools must encrypt OS disks using a disk encryption set that you control, including key rotation and management. Customer-managed keys cannot be enabled on existing clusters or node pools; non-compliant resources must be recreated to comply.",
+      "category": "Sovereignty",
+      "mode": "Indexed",
+      "effect": "Audit",
+      "requires_parameters": false,
+      "required_parameters": {},
+      "allowed_effects": [
+        "Audit",
+        "Deny",
+        "Disabled"
+      ]
+    },
+    {
       "name": "9e1a2a94-cf7e-47de-b28e-d445ecc63902",
       "display_name": "Set file integrity rules in your organization",
       "description": "CMA_M1000 - Set file integrity rules in your organization",
@@ -29828,20 +29763,6 @@
       ]
     },
     {
-      "name": "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-      "display_name": "A Microsoft Entra administrator should be provisioned for PostgreSQL servers",
-      "description": "Audit provisioning of a Microsoft Entra administrator for your PostgreSQL server to enable Microsoft Entra authentication. Microsoft Entra authentication enables simplified permission management and centralized identity management of database users and other Microsoft services",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
       "name": "b4e19d22-8c0e-7cad-3219-c84c62dc250f",
       "display_name": "Review and update media protection policies and procedures",
       "description": "CMA_C1427 - Review and update media protection policies and procedures",
@@ -29886,21 +29807,6 @@
       "required_parameters": {},
       "allowed_effects": [
         "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "b52376f7-9612-48a1-81cd-1ffe4b61032c",
-      "display_name": "Public network access should be disabled for PostgreSQL servers",
-      "description": "Disable the public network access property to improve security and ensure your Azure Database for PostgreSQL can only be accessed from a private endpoint. This configuration disables access from any public address space outside of Azure IP range, and denies all logins that match IP or virtual network-based firewall rules.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "Audit",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "Audit",
-        "Deny",
         "Disabled"
       ]
     },
@@ -31190,26 +31096,6 @@
       "required_parameters": {},
       "allowed_effects": [
         "Manual",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "bbdbb83b-cbfe-49f7-b7d1-1126630a68b7",
-      "display_name": "Enable logging by category group for microsoft.dbforpostgresql/servers to Log Analytics",
-      "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to a Log Analytics workspace for microsoft.dbforpostgresql/servers.",
-      "category": "Monitoring",
-      "mode": "Indexed",
-      "effect": "DeployIfNotExists",
-      "requires_parameters": true,
-      "required_parameters": {
-        "logAnalytics": {
-          "type": "String",
-          "description": "Log Analytics Workspace"
-        }
-      },
-      "allowed_effects": [
-        "DeployIfNotExists",
-        "AuditIfNotExists",
         "Disabled"
       ]
     },
@@ -34749,20 +34635,6 @@
       }
     },
     {
-      "name": "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
-      "display_name": "Enforce SSL connection should be enabled for PostgreSQL database servers",
-      "description": "Azure Database for PostgreSQL supports connecting your Azure Database for PostgreSQL server to client applications using Secure Sockets Layer (SSL). Enforcing SSL connections between your database server and your client applications helps protect against 'man in the middle' attacks by encrypting the data stream between the server and your application. This configuration enforces that SSL is always enabled for accessing your database server.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "Audit",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "Audit",
-        "Disabled"
-      ]
-    },
-    {
       "name": "d16cdb9f-e2a8-4002-88f6-9eeaea1766f7",
       "display_name": "Enable logging by category group for Azure Digital Twins (microsoft.digitaltwins/digitaltwinsinstances) to Event Hub",
       "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to an Event Hub for Azure Digital Twins (microsoft.digitaltwins/digitaltwinsinstances).",
@@ -34926,8 +34798,8 @@
     },
     {
       "name": "d279dbb1-e60e-4ca0-8c2f-cc7a0f46166b",
-      "display_name": "[Preview]: Microsoft Foundry hosted agents should enforce resolved RAI egress restrictions",
-      "description": "Limit outbound destinations and credential injection for Microsoft Foundry hosted agents. Require resolved RAI egress in Enforced mode with default Deny, permitted destinations/actions, reference-based headers, and explicit managed-identity audiences. Reject numeric/IP-like sources for credential-bearing Transform rules and routing-header injection. Require HTTPS for credential-bearing rewrites. Evaluates resolved configuration without exposing credentials. Does not revoke running sessions.",
+      "display_name": "[Preview]: Microsoft Foundry hosted agents should use compliant network guardrails",
+      "description": "Check the stored Responsible AI (RAI) policy referenced by a hosted agent, not just its ID. Require egress settings, Enforced runtime mode, default Deny, and permitted destinations/actions. Injected headers must use references; managed identity tokens need an explicit target resource. Block routing-header injection and numeric/IP-like Transform sources with injected headers; credential-bearing Rewrite rules must use HTTPS. Azure Policy Audit/Deny does not change runtime mode or revoke running sessions.",
       "category": "Cognitive Services",
       "mode": "Microsoft.CognitiveServices.Data",
       "effect": "Audit",
@@ -35898,6 +35770,25 @@
       ]
     },
     {
+      "name": "d874e353-da8f-469c-9e4c-828ec6b907cc",
+      "display_name": "[Preview]: Azure Managed Instance for Apache Cassandra data centers should use allowed locations",
+      "description": "Audit Azure Managed Instance for Apache Cassandra data centers when their deployment location is not in the list of allowed locations. This policy does not evaluate the parent Cassandra cluster location.",
+      "category": "Sovereignty",
+      "mode": "All",
+      "effect": "Audit",
+      "requires_parameters": true,
+      "required_parameters": {
+        "allowedDataCenterLocations": {
+          "type": "Array",
+          "description": "The list of locations where Azure Managed Instance for Apache Cassandra data centers are allowed."
+        }
+      },
+      "allowed_effects": [
+        "Audit",
+        "Disabled"
+      ]
+    },
+    {
       "name": "d8a9593e-791e-4fd7-9b22-a75b76e5de17",
       "display_name": "Enable logging by category group for microsoft.documentdb/mongoclusters to Event Hub",
       "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to an Event Hub for microsoft.documentdb/mongoclusters.",
@@ -36397,20 +36288,6 @@
       "required_parameters": {},
       "allowed_effects": [
         "Manual",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "db048e65-913c-49f9-bb5f-1084184671d3",
-      "display_name": "Configure Advanced Threat Protection to be enabled on Azure database for PostgreSQL servers",
-      "description": "Enable Advanced Threat Protection on your non-Basic tier Azure database for PostgreSQL servers to detect anomalous activities indicating unusual and potentially harmful attempts to access or exploit databases.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "DeployIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "DeployIfNotExists",
         "Disabled"
       ]
     },
@@ -39173,62 +39050,6 @@
       ]
     },
     {
-      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-      "display_name": "Log checkpoints should be enabled for PostgreSQL database servers",
-      "description": "This policy helps audit any PostgreSQL databases in your environment without log_checkpoints setting enabled.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-      "display_name": "Log connections should be enabled for PostgreSQL database servers",
-      "description": "This policy helps audit any PostgreSQL databases in your environment without log_connections setting enabled.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-      "display_name": "Disconnections should be logged for PostgreSQL database servers.",
-      "description": "This policy helps audit any PostgreSQL databases in your environment without log_disconnections enabled.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e8f3",
-      "display_name": "Log duration should be enabled for PostgreSQL database servers",
-      "description": "This policy helps audit any PostgreSQL databases in your environment without log_duration setting enabled.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
       "name": "eb8a8df9-521f-3ccd-7e2c-3d1fcc812340",
       "display_name": "Review and update configuration management policies and procedures",
       "description": "CMA_C1175 - Review and update configuration management policies and procedures",
@@ -41131,7 +40952,7 @@
       "description": "This policy definition blocks resource delete operations when the caller is not authenticated via MFA. For more information, visit https://aka.ms/mfaforazure.",
       "category": "System Policy",
       "mode": "All",
-      "effect": "AuditAction",
+      "effect": "DenyAction",
       "requires_parameters": false,
       "required_parameters": {},
       "allowed_effects": [
@@ -42337,6 +42158,21 @@
       ]
     },
     {
+      "name": "fdc45cd3-cb75-43d6-8888-87a18b425e6b",
+      "display_name": "[Preview]: Microsoft Foundry projects using default-deny tool controls should not configure denied tools",
+      "description": "Helps organizations keep explicitly denied tool types, MCP endpoints, and MCP connectors out of a project's toolControls.allowedTools when toolControls.defaultAction is Deny. Other or missing default actions are compliant with this configuration check; runtime restrictions require a separate data-plane policy.",
+      "category": "Cognitive Services",
+      "mode": "Indexed",
+      "effect": "Audit",
+      "requires_parameters": false,
+      "required_parameters": {},
+      "allowed_effects": [
+        "Audit",
+        "Deny",
+        "Disabled"
+      ]
+    },
+    {
       "name": "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
       "display_name": "Public network access should be disabled for MariaDB servers",
       "description": "Disable the public network access property to improve security and ensure your Azure Database for MariaDB can only be accessed from a private endpoint. This configuration strictly disables access from any public address space outside of Azure IP range, and denies all logins that match IP or virtual network-based firewall rules.",
@@ -42742,8 +42578,19 @@
       ]
     }
   ],
-  "initiative_count": 157,
+  "initiative_count": 160,
   "initiatives": [
+    {
+      "name": "007862ee-7a5d-4c00-911b-8a29e9b1adc6",
+      "display_name": "[Preview]: Microsoft Foundry hosted agents and network guardrails should meet baseline egress restrictions",
+      "description": "Set destination and action restrictions once for network guardrail saves and hosted-agent version creation. A guardrail is a Responsible AI (RAI) policy resource. Baseline requires Enforced mode, default Deny, and permitted source endpoints when egress settings are saved; the agent check also requires an attached guardrail and checks rewrite destinations and header credentials. Defaults to Audit; effect overrides select Deny without changing runtime mode. Does not create guardrails or revoke sessions.",
+      "category": "Cognitive Services",
+      "policy_definition_names": [
+        "0cfd954d-079f-447f-91bf-89889e9d1de0",
+        "d279dbb1-e60e-4ca0-8c2f-cc7a0f46166b"
+      ],
+      "policy_definition_count": 2
+    },
     {
       "name": "03055927-78bd-4236-86c0-f36125a10dc9",
       "display_name": "NIST SP 800-171 Rev. 2",
@@ -46563,22 +46410,14 @@
       "description": "Help restrict replication, replicated backups, and data processing to approved locations and security boundaries across supported Azure services.",
       "category": "Sovereignty",
       "policy_definition_names": [
-        "0473574d-2d43-4217-aefe-941fcdf7e684",
-        "4778c705-6ec3-4a0e-86bb-01b7da8a5bf4",
-        "9bf20ff2-0f28-47ea-ab41-0d070cf1d73b",
-        "28db9b68-6637-453e-afc5-1dbb3b16df1b",
-        "a2713d30-18dc-48a3-8e2f-0966c2133989",
+        "295d6c26-bbfe-4c75-9507-b36191666f27",
         "25ff226b-1747-454d-8ae2-0c11e0935753",
-        "92af37fe-f8ff-4ebd-883d-2f80cd765f8f",
-        "93fc07ef-f4b9-418a-9190-6e2628e72856",
-        "0eb02880-8961-46b2-a106-107bb2058f00",
-        "c58f681b-52c4-4935-820b-e2ced188a98c",
         "99645d66-5f63-4f02-b947-46de4e9a040e",
-        "1ab7fa8d-5574-4983-97ed-2a184ca9526e",
-        "9860282b-3c80-4538-8bd7-dbc8cf012c6e",
-        "e4bff06e-8af8-455b-8bec-58515205f65b"
+        "e4bff06e-8af8-455b-8bec-58515205f65b",
+        "2fec8fc1-07d3-4ee9-894c-7bb9950afaed",
+        "d874e353-da8f-469c-9e4c-828ec6b907cc"
       ],
-      "policy_definition_count": 14
+      "policy_definition_count": 6
     },
     {
       "name": "38916c43-6876-4971-a4b1-806aa7e55ccc",
@@ -48851,6 +48690,17 @@
         "6f4374d1-455b-4f14-83d9-3bf5133c5bb5"
       ],
       "policy_definition_count": 4
+    },
+    {
+      "name": "559ddc5c-0143-4274-a099-089e4f08e30c",
+      "display_name": "[Preview]: Microsoft Foundry projects, agents, and toolboxes should only use approved tools",
+      "description": "Helps organizations govern tools configured on Microsoft Foundry projects and used by agents and toolboxes with shared approved tool types, MCP endpoints, and MCP connectors. Learn more at https://aka.ms/azureaifoundry.",
+      "category": "Cognitive Services",
+      "policy_definition_names": [
+        "28ac7e41-28d9-425f-9659-3e127cbc2eb4",
+        "e7352ad2-6c86-4a07-9573-47f67b557ba8"
+      ],
+      "policy_definition_count": 2
     },
     {
       "name": "5757cf73-35d1-46d4-8c78-17b7ddd6076a",
@@ -54579,6 +54429,19 @@
       "policy_definition_count": 269
     },
     {
+      "name": "c780c8f1-50d5-4e92-a11e-29a658cb248c",
+      "display_name": "[Preview]: Microsoft Foundry hosted agents and network guardrails should meet comprehensive egress restrictions",
+      "description": "Set destination and action restrictions once for network guardrail saves and hosted-agent version creation. A guardrail is a Responsible AI (RAI) policy resource. Adds rewrite-destination and header-credential checks at guardrail save time to the Baseline initiative. Both use the same agent check, which requires an attached, compliant guardrail. Defaults to Audit; assignment effect overrides select Deny without changing runtime mode. Does not create guardrails or revoke running sessions.",
+      "category": "Cognitive Services",
+      "policy_definition_names": [
+        "0cfd954d-079f-447f-91bf-89889e9d1de0",
+        "64a15c51-9797-4d6b-93a5-16b19e7de23b",
+        "29be091c-88f9-419b-8ad9-82ce5dc452d3",
+        "d279dbb1-e60e-4ca0-8c2f-cc7a0f46166b"
+      ],
+      "policy_definition_count": 4
+    },
+    {
       "name": "c7c0ab87-63da-4706-ba95-ff564e38402b",
       "display_name": "[Preview]: Enforce Encryption-in-Transit across Azure Services - HTTPS",
       "description": "Help restrict and audit Azure Services to use HTTPS/SSL",
@@ -59657,7 +59520,7 @@
       "policy_definition_count": 31
     }
   ],
-  "deprecated_count": 386,
+  "deprecated_count": 403,
   "deprecated": [
     {
       "name": "001802d1-4969-4c82-a700-c29c6c6f9bbd",
@@ -59682,6 +59545,10 @@
     {
       "name": "053d3325-282c-4e5c-b944-24faffd30d77",
       "display_name": "[Deprecated]: Deploy Log Analytics extension for Linux VMs. See deprecation notice below"
+    },
+    {
+      "name": "0564d078-92f5-4f97-8398-b9f58a51f70b",
+      "display_name": "[Deprecated]: Private endpoint should be enabled for PostgreSQL servers"
     },
     {
       "name": "057d6cfe-9c4f-4a6d-bc60-14420ea1f1a9",
@@ -59820,6 +59687,10 @@
       "display_name": "[Deprecated]: Deploy associations for a managed application"
     },
     {
+      "name": "18adea5e-f416-4d0f-8aa8-d24321e3e274",
+      "display_name": "[Deprecated]: PostgreSQL servers should use customer-managed keys to encrypt data at rest"
+    },
+    {
       "name": "19dd1db6-f442-49cf-a838-b0786b4401ef",
       "display_name": "[Deprecated]: App Service apps should have Client Certificates (Incoming client certificates) enabled"
     },
@@ -59894,6 +59765,10 @@
     {
       "name": "24dde96d-f0b1-425e-884f-4a1421e2dcdc",
       "display_name": "[Deprecated]: Show audit results from Windows VMs that do not have a maximum password age of 70 days"
+    },
+    {
+      "name": "24fba194-95d6-48c0-aea7-f65bf859c598",
+      "display_name": "[Deprecated]: Infrastructure encryption should be enabled for Azure Database for PostgreSQL servers"
     },
     {
       "name": "25dee3db-6ce0-4c02-ab5d-245887b24077",
@@ -60036,6 +59911,10 @@
       "display_name": "[Deprecated]: Deploy - Configure Dependency agent to be enabled on Windows virtual machine scale sets"
     },
     {
+      "name": "3c14b034-bcb6-4905-94e7-5b8e98a47b65",
+      "display_name": "[Deprecated]: PostgreSQL server should use a virtual network service endpoint"
+    },
+    {
       "name": "3c1b3629-c8f8-4bf6-862c-037cb9094038",
       "display_name": "[Deprecated]: Deploy - Configure Log Analytics extension to be enabled on Windows virtual machine scale sets"
     },
@@ -60046,6 +59925,10 @@
     {
       "name": "3d7b154e-2700-4c8c-9e46-cb65ac1578c2",
       "display_name": "[Deprecated]: Show audit results from Windows VMs configurations in 'Security Options - Devices'"
+    },
+    {
+      "name": "3d7d0cc7-bd72-4f41-bf55-0be57faa3883",
+      "display_name": "[Deprecated]: Enable logging by category group for microsoft.dbforpostgresql/servers to Event Hub"
     },
     {
       "name": "3d8640fc-63f6-4734-8dcb-cfd3d8c78f38",
@@ -60108,6 +59991,10 @@
       "display_name": "[Deprecated]: Audit IP restrictions configuration for an API App"
     },
     {
+      "name": "48af4db5-9b8b-401c-8e74-076be876a430",
+      "display_name": "[Deprecated]: Geo-redundant backup should be enabled for Azure Database for PostgreSQL"
+    },
+    {
       "name": "498b810c-59cd-4222-9338-352ba146ccf3",
       "display_name": "[Deprecated]: Deploy prerequisites to audit Windows VMs configurations in 'Security Options - Audit'"
     },
@@ -60130,6 +60017,10 @@
     {
       "name": "52630df9-ca7e-442b-853b-c6ce548b31a2",
       "display_name": "[Deprecated]: Azure Web PubSub Service should use private link"
+    },
+    {
+      "name": "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
+      "display_name": "[Deprecated]: Connection throttling should be enabled for PostgreSQL database servers"
     },
     {
       "name": "53503636-bcc9-4748-9663-5348217f160f",
@@ -60298,6 +60189,10 @@
     {
       "name": "69af7d4a-7b18-4044-93a9-2651498ef203",
       "display_name": "[Deprecated]: Configure Log Analytics extension on Azure Arc enabled Windows servers"
+    },
+    {
+      "name": "69d4fcec-8426-426a-ad48-439fd3b14e9e",
+      "display_name": "[Deprecated]: Enable logging by category group for microsoft.dbforpostgresql/servers to Storage"
     },
     {
       "name": "6a7a2bcf-f9be-4e35-9734-4f9657a70f1d",
@@ -60756,6 +60651,14 @@
       "display_name": "[Deprecated]: A security contact phone number should be provided for your subscription"
     },
     {
+      "name": "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
+      "display_name": "[Deprecated]: A Microsoft Entra administrator should be provisioned for PostgreSQL servers"
+    },
+    {
+      "name": "b52376f7-9612-48a1-81cd-1ffe4b61032c",
+      "display_name": "[Deprecated]: Public network access should be disabled for PostgreSQL servers"
+    },
+    {
       "name": "b607c5de-e7d9-4eee-9e5c-83f1bcee4fa0",
       "display_name": "[Deprecated]: Diagnostic logs in App Services should be enabled"
     },
@@ -60786,6 +60689,10 @@
     {
       "name": "bbcdd8fa-b600-4ee3-85b8-d184e3339652",
       "display_name": "[Deprecated]: Deploy prerequisites to audit Windows VMs configurations in 'Security Options - Microsoft Network Client'"
+    },
+    {
+      "name": "bbdbb83b-cbfe-49f7-b7d1-1126630a68b7",
+      "display_name": "[Deprecated]: Enable logging by category group for microsoft.dbforpostgresql/servers to Log Analytics"
     },
     {
       "name": "bc0378bb-d7ab-4614-a0f6-5a6e3f02d644",
@@ -60944,6 +60851,10 @@
       "display_name": "[Deprecated]: Configure supported Windows Arc machines to automatically install the Azure Security agent"
     },
     {
+      "name": "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
+      "display_name": "[Deprecated]: Enforce SSL connection should be enabled for PostgreSQL database servers"
+    },
+    {
       "name": "d1cb47db-b7a1-4c46-814e-aad1c0e84f3c",
       "display_name": "[Deprecated]: Audit Function Apps that are not using custom domains"
     },
@@ -60982,6 +60893,10 @@
     {
       "name": "dacf07fa-0eea-4486-80bc-b93fae88ac40",
       "display_name": "[Deprecated]: Connection throttling should be enabled for PostgreSQL flexible servers"
+    },
+    {
+      "name": "db048e65-913c-49f9-bb5f-1084184671d3",
+      "display_name": "[Deprecated]: Configure Advanced Threat Protection to be enabled on Azure database for PostgreSQL servers"
     },
     {
       "name": "dd2ea520-6b06-45c3-806e-ea297c23e06a",
@@ -61090,6 +61005,22 @@
     {
       "name": "eb4d34ab-0929-491c-bbf3-61e13da19f9a",
       "display_name": "[Deprecated]: App Service Environment should be provisioned with latest versions"
+    },
+    {
+      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
+      "display_name": "[Deprecated]: Log checkpoints should be enabled for PostgreSQL database servers"
+    },
+    {
+      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
+      "display_name": "[Deprecated]: Log connections should be enabled for PostgreSQL database servers"
+    },
+    {
+      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
+      "display_name": "[Deprecated]: Disconnections should be logged for PostgreSQL database servers."
+    },
+    {
+      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e8f3",
+      "display_name": "[Deprecated]: Log duration should be enabled for PostgreSQL database servers"
     },
     {
       "name": "ebb62a0c-3560-49e1-89ed-27e074e9f8ad",
