@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-30T12:58:41.625464+00:00",
+  "generated_at": "2026-12-21T10:07:22.381658+00:00",
   "source": "az",
   "api_version": "2023-04-01",
-  "count": 2542,
+  "count": 2531,
   "definitions": [
     {
       "name": "0015ea4d-51ff-4ce3-8d8c-f3f8f0179a56",
@@ -904,20 +904,6 @@
       "required_parameters": {},
       "allowed_effects": [
         "Manual",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "0564d078-92f5-4f97-8398-b9f58a51f70b",
-      "display_name": "Private endpoint should be enabled for PostgreSQL servers",
-      "description": "Private endpoint connections enforce secure communication by enabling private connectivity to Azure Database for PostgreSQL. Configure a private endpoint connection to enable access to traffic coming only from known networks and prevent access from all other IP addresses, including within Azure.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
         "Disabled"
       ]
     },
@@ -2210,8 +2196,8 @@
     },
     {
       "name": "0cfd954d-079f-447f-91bf-89889e9d1de0",
-      "display_name": "[Preview]: Azure AI Services RAI policies should enforce egress baseline and endpoint restrictions",
-      "description": "Require present RAI egress policies to use enforced runtime mode, default deny, permitted FQDN actions, and source host/path scopes that are explicitly permitted and not denied. Does not validate rewrite targets or header credentials.",
+      "display_name": "[Preview]: Microsoft Foundry hosted agent network guardrails should enforce baseline and endpoint restrictions",
+      "description": "Check network guardrail configuration when a Responsible AI (RAI) policy resource is created or updated. If egress settings are present, require Enforced runtime mode, default Deny, fully qualified domain name (FQDN) rules, allowed actions, and permitted source host/path scopes without denied overlap. Does not require egress settings or agent attachment, or check rewrite destinations or header credentials. Azure Policy Audit/Deny does not change the guardrail's runtime mode.",
       "category": "Cognitive Services",
       "mode": "All",
       "effect": "Audit",
@@ -4395,20 +4381,6 @@
       "display_name": "Storage accounts should use private link (excluding storage accounts managed by Azure Red Hat OpenShift)",
       "description": "Azure Private Link lets you connect your virtual network to Azure services without a public IP address at the source or destination. The Private Link platform handles the connectivity between the consumer and services over the Azure backbone network. By mapping private endpoints to your storage account, data leakage risks are reduced. Learn more about private links at - https://aka.ms/azureprivatelinkoverview. Storage accounts in resource groups managed by ARO are excluded from evaluation.",
       "category": "Storage",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "18adea5e-f416-4d0f-8aa8-d24321e3e274",
-      "display_name": "PostgreSQL servers should use customer-managed keys to encrypt data at rest",
-      "description": "Use customer-managed keys to manage the encryption at rest of your PostgreSQL servers. By default, the data is encrypted at rest with service-managed keys, but customer-managed keys are commonly required to meet regulatory compliance standards. Customer-managed keys enable the data to be encrypted with an Azure Key Vault key created and owned by you. You have full control and responsibility for the key lifecycle, including rotation and management.",
-      "category": "SQL",
       "mode": "Indexed",
       "effect": "AuditIfNotExists",
       "requires_parameters": false,
@@ -6619,21 +6591,6 @@
       ]
     },
     {
-      "name": "24fba194-95d6-48c0-aea7-f65bf859c598",
-      "display_name": "Infrastructure encryption should be enabled for Azure Database for PostgreSQL servers",
-      "description": "Enable infrastructure encryption for Azure Database for PostgreSQL servers to have higher level of assurance that the data is secure. When infrastructure encryption is enabled, the data at rest is encrypted twice using FIPS 140-2 compliant Microsoft managed keys",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "Audit",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "Audit",
-        "Deny",
-        "Disabled"
-      ]
-    },
-    {
       "name": "2514263b-bc0d-4b06-ac3e-f262c0979018",
       "display_name": "Immutability must be enabled for backup vaults",
       "description": "This policy audits if the immutable vaults property is enabled for Backup vaults in the scope. This helps protect your backup data from being deleted before its intended expiry. Learn more at https://aka.ms/AB-ImmutableVaults.",
@@ -7170,6 +7127,21 @@
       ]
     },
     {
+      "name": "28ac7e41-28d9-425f-9659-3e127cbc2eb4",
+      "display_name": "[Preview]: Microsoft Foundry projects should only allow approved tools",
+      "description": "Protects Microsoft Foundry projects by requiring default-deny tool controls and limiting allowed tool types, MCP endpoints, and MCP connectors to values approved by your organization.",
+      "category": "Cognitive Services",
+      "mode": "Indexed",
+      "effect": "Audit",
+      "requires_parameters": false,
+      "required_parameters": {},
+      "allowed_effects": [
+        "Audit",
+        "Deny",
+        "Disabled"
+      ]
+    },
+    {
       "name": "28b0b1e5-17ba-4963-a7a4-5a1ab4400a0b",
       "display_name": "Configure Azure SQL Server to disable public network access",
       "description": "Disabling the public network access property shuts down public connectivity such that Azure SQL Server can only be accessed from a private endpoint. This configuration disables the public network access for all databases under the Azure SQL Server.",
@@ -7322,6 +7294,25 @@
       ]
     },
     {
+      "name": "295d6c26-bbfe-4c75-9507-b36191666f27",
+      "display_name": "[Preview]: Azure SQL Database geo-replication links should use allowed partner locations",
+      "description": "Help meet data residency requirements by identifying Azure SQL Database geo-replication links whose partner location is outside the allowed locations. Partner locations are evaluated on both primary and secondary links, including links created without a failover group. Links without a partner location are not evaluated. Assigning the separate failover-group location policy may report the same replication relationship twice.",
+      "category": "Sovereignty",
+      "mode": "All",
+      "effect": "Audit",
+      "requires_parameters": true,
+      "required_parameters": {
+        "allowedPartnerLocations": {
+          "type": "Array",
+          "description": "The list of allowed partner locations for Azure SQL Database geo-replication links."
+        }
+      },
+      "allowed_effects": [
+        "Audit",
+        "Disabled"
+      ]
+    },
+    {
       "name": "295fc8b1-dc9f-4f53-9c61-3f313ceab40a",
       "display_name": "Service Bus Premium namespaces should use a customer-managed key for encryption",
       "description": "Azure Service Bus supports the option of encrypting data at rest with either Microsoft-managed keys (default) or customer-managed keys. Choosing to encrypt data using customer-managed keys enables you to assign, rotate, disable, and revoke access to the keys that Service Bus will use to encrypt data in your namespace. Note that Service Bus only supports encryption with customer-managed keys for premium namespaces.",
@@ -7351,8 +7342,8 @@
     },
     {
       "name": "29be091c-88f9-419b-8ad9-82ce5dc452d3",
-      "display_name": "[Preview]: Azure AI Services RAI egress headers should use safe operations, references, and HTTPS",
-      "description": "Require safe header operations, reference-based header values, valid secret or managed identity references, and HTTPS for credential-bearing RAI egress rewrites. Does not validate runtime mode or network destination restrictions.",
+      "display_name": "[Preview]: Microsoft Foundry hosted agent network guardrail headers should use safe operations, references, and HTTPS",
+      "description": "Check outbound request headers when a Responsible AI (RAI) policy resource is created or updated. Require supported header operations and secret or managed identity references instead of literal injected values. Managed identity references must specify a token resource. Rewrite rules that set or insert headers must explicitly use HTTPS. Does not require egress settings or agent attachment, or check runtime mode or destination restrictions.",
       "category": "Cognitive Services",
       "mode": "All",
       "effect": "Audit",
@@ -8277,6 +8268,25 @@
       "required_parameters": {},
       "allowed_effects": [
         "Mutate",
+        "Disabled"
+      ]
+    },
+    {
+      "name": "2fec8fc1-07d3-4ee9-894c-7bb9950afaed",
+      "display_name": "[Preview]: Azure AI Document Intelligence replica locations should use allowed locations",
+      "description": "Restrict Azure AI Document Intelligence multi-region replica locations to approved regions to meet data residency and sovereignty requirements. This policy evaluates locations configured in the account's multi-region settings and does not evaluate the account's primary location.",
+      "category": "Sovereignty",
+      "mode": "Indexed",
+      "effect": "Audit",
+      "requires_parameters": true,
+      "required_parameters": {
+        "allowedReplicaLocations": {
+          "type": "Array",
+          "description": "The list of locations where Azure AI Document Intelligence replicas are allowed."
+        }
+      },
+      "allowed_effects": [
+        "Audit",
         "Disabled"
       ]
     },
@@ -10180,20 +10190,6 @@
       ]
     },
     {
-      "name": "3c14b034-bcb6-4905-94e7-5b8e98a47b65",
-      "display_name": "PostgreSQL server should use a virtual network service endpoint",
-      "description": "Virtual network based firewall rules are used to enable traffic from a specific subnet to Azure Database for PostgreSQL while ensuring the traffic stays within the Azure boundary. This policy provides a way to audit if the Azure Database for PostgreSQL has virtual network service endpoint being used.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
       "name": "3c25d50c-bd5a-4f98-a0de-2495e000cfa7",
       "display_name": "Enable logging by category group for microsoft.openenergyplatform/energyservices to Storage",
       "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to a Storage Account for microsoft.openenergyplatform/energyservices.",
@@ -10482,30 +10478,6 @@
       "required_parameters": {},
       "allowed_effects": [
         "DeployIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "3d7d0cc7-bd72-4f41-bf55-0be57faa3883",
-      "display_name": "Enable logging by category group for microsoft.dbforpostgresql/servers to Event Hub",
-      "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to an Event Hub for microsoft.dbforpostgresql/servers.",
-      "category": "Monitoring",
-      "mode": "Indexed",
-      "effect": "DeployIfNotExists",
-      "requires_parameters": true,
-      "required_parameters": {
-        "eventHubAuthorizationRuleId": {
-          "type": "String",
-          "description": "Event Hub Authorization Rule Id - the authorization rule needs to be at Event Hub namespace level. e.g. /subscriptions/{subscription Id}/resourceGroups/{resource group}/providers/Microsoft.EventHub/namespaces/{Event Hub namespace}/authorizationrules/{authorization rule}"
-        },
-        "resourceLocation": {
-          "type": "String",
-          "description": "Resource Location must be in the same location as the Event Hub Namespace."
-        }
-      },
-      "allowed_effects": [
-        "DeployIfNotExists",
-        "AuditIfNotExists",
         "Disabled"
       ]
     },
@@ -12293,20 +12265,6 @@
       "allowed_effects": [
         "Audit",
         "Deny",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "48af4db5-9b8b-401c-8e74-076be876a430",
-      "display_name": "Geo-redundant backup should be enabled for Azure Database for PostgreSQL",
-      "description": "Azure Database for PostgreSQL allows you to choose the redundancy option for your database server. It can be set to a geo-redundant backup storage in which the data is not only stored within the region in which your server is hosted, but is also replicated to a paired region to provide recovery option in case of a region failure. Configuring geo-redundant storage for backup is only allowed during server create.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "Audit",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "Audit",
         "Disabled"
       ]
     },
@@ -14121,20 +14079,6 @@
       ]
     },
     {
-      "name": "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
-      "display_name": "Connection throttling should be enabled for PostgreSQL database servers",
-      "description": "This policy helps audit any PostgreSQL databases in your environment without Connection throttling enabled. This setting enables temporary connection throttling per IP for too many invalid password login failures.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
       "name": "5360664a-5821-4f43-8988-3f0ed8f3f8a5",
       "display_name": "Enable logging by category group for microsoft.networkanalytics/dataproducts to Event Hub",
       "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to an Event Hub for microsoft.networkanalytics/dataproducts.",
@@ -14328,7 +14272,7 @@
       "description": "This policy definition blocks resource create and update operations when the caller is not authenticated via MFA. For more information, visit https://aka.ms/mfaforazure.",
       "category": "System Policy",
       "mode": "All",
-      "effect": "Audit",
+      "effect": "Deny",
       "requires_parameters": false,
       "required_parameters": {},
       "allowed_effects": [
@@ -17074,8 +17018,8 @@
     },
     {
       "name": "64a15c51-9797-4d6b-93a5-16b19e7de23b",
-      "display_name": "[Preview]: Azure AI Services RAI policy rewrites should target permitted destinations",
-      "description": "Require explicit and inherited RAI egress rewrite targets to use valid host and path syntax, remain within permitted destination scopes, and avoid denied destinations. Does not validate source endpoint restrictions or header credentials.",
+      "display_name": "[Preview]: Microsoft Foundry hosted agent network guardrail rewrites should target permitted destinations",
+      "description": "Check rewrite destinations when a Responsible AI (RAI) policy resource is created or updated. A Rewrite action changes an outbound request's destination. Its target host/path, including values inherited from the rule's source match, must use valid syntax, stay within permitted destinations, and avoid denied overlap. Does not require egress settings or agent attachment, or check source endpoints or header credentials.",
       "category": "Cognitive Services",
       "mode": "All",
       "effect": "Audit",
@@ -17799,30 +17743,6 @@
           "description": "A semicolon-separated list of members that should be excluded in the Administrators local group. Ex: Administrator; myUser1; myUser2"
         }
       }
-    },
-    {
-      "name": "69d4fcec-8426-426a-ad48-439fd3b14e9e",
-      "display_name": "Enable logging by category group for microsoft.dbforpostgresql/servers to Storage",
-      "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to a Storage Account for microsoft.dbforpostgresql/servers.",
-      "category": "Monitoring",
-      "mode": "Indexed",
-      "effect": "DeployIfNotExists",
-      "requires_parameters": true,
-      "required_parameters": {
-        "resourceLocation": {
-          "type": "String",
-          "description": "Resource Location must be in the same location as the Storage Account."
-        },
-        "storageAccount": {
-          "type": "String",
-          "description": "Full path (resourceId) to the storage account."
-        }
-      },
-      "allowed_effects": [
-        "DeployIfNotExists",
-        "AuditIfNotExists",
-        "Disabled"
-      ]
     },
     {
       "name": "69d90ee6-9f9f-262a-2038-d909fb4e5723",
@@ -25884,6 +25804,21 @@
       ]
     },
     {
+      "name": "9e03def6-ebb6-45d8-bd40-ba0fa7aec151",
+      "display_name": "[Preview]: Azure Red Hat OpenShift hosted control plane clusters should use customer-managed keys to encrypt data at rest",
+      "description": "Use customer-managed keys to manage encryption at rest for Azure Red Hat OpenShift hosted control plane clusters and their node pools. Clusters must encrypt etcd data using a Key Management Service (KMS) key that you control in Azure Key Vault, and node pools must encrypt OS disks using a disk encryption set that you control, including key rotation and management. Customer-managed keys cannot be enabled on existing clusters or node pools; non-compliant resources must be recreated to comply.",
+      "category": "Sovereignty",
+      "mode": "Indexed",
+      "effect": "Audit",
+      "requires_parameters": false,
+      "required_parameters": {},
+      "allowed_effects": [
+        "Audit",
+        "Deny",
+        "Disabled"
+      ]
+    },
+    {
       "name": "9e1a2a94-cf7e-47de-b28e-d445ecc63902",
       "display_name": "Set file integrity rules in your organization",
       "description": "CMA_M1000 - Set file integrity rules in your organization",
@@ -29828,20 +29763,6 @@
       ]
     },
     {
-      "name": "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-      "display_name": "A Microsoft Entra administrator should be provisioned for PostgreSQL servers",
-      "description": "Audit provisioning of a Microsoft Entra administrator for your PostgreSQL server to enable Microsoft Entra authentication. Microsoft Entra authentication enables simplified permission management and centralized identity management of database users and other Microsoft services",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
       "name": "b4e19d22-8c0e-7cad-3219-c84c62dc250f",
       "display_name": "Review and update media protection policies and procedures",
       "description": "CMA_C1427 - Review and update media protection policies and procedures",
@@ -29886,21 +29807,6 @@
       "required_parameters": {},
       "allowed_effects": [
         "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "b52376f7-9612-48a1-81cd-1ffe4b61032c",
-      "display_name": "Public network access should be disabled for PostgreSQL servers",
-      "description": "Disable the public network access property to improve security and ensure your Azure Database for PostgreSQL can only be accessed from a private endpoint. This configuration disables access from any public address space outside of Azure IP range, and denies all logins that match IP or virtual network-based firewall rules.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "Audit",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "Audit",
-        "Deny",
         "Disabled"
       ]
     },
@@ -31190,26 +31096,6 @@
       "required_parameters": {},
       "allowed_effects": [
         "Manual",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "bbdbb83b-cbfe-49f7-b7d1-1126630a68b7",
-      "display_name": "Enable logging by category group for microsoft.dbforpostgresql/servers to Log Analytics",
-      "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to a Log Analytics workspace for microsoft.dbforpostgresql/servers.",
-      "category": "Monitoring",
-      "mode": "Indexed",
-      "effect": "DeployIfNotExists",
-      "requires_parameters": true,
-      "required_parameters": {
-        "logAnalytics": {
-          "type": "String",
-          "description": "Log Analytics Workspace"
-        }
-      },
-      "allowed_effects": [
-        "DeployIfNotExists",
-        "AuditIfNotExists",
         "Disabled"
       ]
     },
@@ -34749,20 +34635,6 @@
       }
     },
     {
-      "name": "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
-      "display_name": "Enforce SSL connection should be enabled for PostgreSQL database servers",
-      "description": "Azure Database for PostgreSQL supports connecting your Azure Database for PostgreSQL server to client applications using Secure Sockets Layer (SSL). Enforcing SSL connections between your database server and your client applications helps protect against 'man in the middle' attacks by encrypting the data stream between the server and your application. This configuration enforces that SSL is always enabled for accessing your database server.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "Audit",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "Audit",
-        "Disabled"
-      ]
-    },
-    {
       "name": "d16cdb9f-e2a8-4002-88f6-9eeaea1766f7",
       "display_name": "Enable logging by category group for Azure Digital Twins (microsoft.digitaltwins/digitaltwinsinstances) to Event Hub",
       "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to an Event Hub for Azure Digital Twins (microsoft.digitaltwins/digitaltwinsinstances).",
@@ -34926,8 +34798,8 @@
     },
     {
       "name": "d279dbb1-e60e-4ca0-8c2f-cc7a0f46166b",
-      "display_name": "[Preview]: Microsoft Foundry hosted agents should enforce resolved RAI egress restrictions",
-      "description": "Limit outbound destinations and credential injection for Microsoft Foundry hosted agents. Require resolved RAI egress in Enforced mode with default Deny, permitted destinations/actions, reference-based headers, and explicit managed-identity audiences. Reject numeric/IP-like sources for credential-bearing Transform rules and routing-header injection. Require HTTPS for credential-bearing rewrites. Evaluates resolved configuration without exposing credentials. Does not revoke running sessions.",
+      "display_name": "[Preview]: Microsoft Foundry hosted agents should use compliant network guardrails",
+      "description": "Check the stored Responsible AI (RAI) policy referenced by a hosted agent, not just its ID. Require egress settings, Enforced runtime mode, default Deny, and permitted destinations/actions. Injected headers must use references; managed identity tokens need an explicit target resource. Block routing-header injection and numeric/IP-like Transform sources with injected headers; credential-bearing Rewrite rules must use HTTPS. Azure Policy Audit/Deny does not change runtime mode or revoke running sessions.",
       "category": "Cognitive Services",
       "mode": "Microsoft.CognitiveServices.Data",
       "effect": "Audit",
@@ -35898,6 +35770,25 @@
       ]
     },
     {
+      "name": "d874e353-da8f-469c-9e4c-828ec6b907cc",
+      "display_name": "[Preview]: Azure Managed Instance for Apache Cassandra data centers should use allowed locations",
+      "description": "Audit Azure Managed Instance for Apache Cassandra data centers when their deployment location is not in the list of allowed locations. This policy does not evaluate the parent Cassandra cluster location.",
+      "category": "Sovereignty",
+      "mode": "All",
+      "effect": "Audit",
+      "requires_parameters": true,
+      "required_parameters": {
+        "allowedDataCenterLocations": {
+          "type": "Array",
+          "description": "The list of locations where Azure Managed Instance for Apache Cassandra data centers are allowed."
+        }
+      },
+      "allowed_effects": [
+        "Audit",
+        "Disabled"
+      ]
+    },
+    {
       "name": "d8a9593e-791e-4fd7-9b22-a75b76e5de17",
       "display_name": "Enable logging by category group for microsoft.documentdb/mongoclusters to Event Hub",
       "description": "Resource logs should be enabled to track activities and events that take place on your resources and give you visibility and insights into any changes that occur. This policy deploys a diagnostic setting using a category group to route logs to an Event Hub for microsoft.documentdb/mongoclusters.",
@@ -36397,20 +36288,6 @@
       "required_parameters": {},
       "allowed_effects": [
         "Manual",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "db048e65-913c-49f9-bb5f-1084184671d3",
-      "display_name": "Configure Advanced Threat Protection to be enabled on Azure database for PostgreSQL servers",
-      "description": "Enable Advanced Threat Protection on your non-Basic tier Azure database for PostgreSQL servers to detect anomalous activities indicating unusual and potentially harmful attempts to access or exploit databases.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "DeployIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "DeployIfNotExists",
         "Disabled"
       ]
     },
@@ -39173,62 +39050,6 @@
       ]
     },
     {
-      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-      "display_name": "Log checkpoints should be enabled for PostgreSQL database servers",
-      "description": "This policy helps audit any PostgreSQL databases in your environment without log_checkpoints setting enabled.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-      "display_name": "Log connections should be enabled for PostgreSQL database servers",
-      "description": "This policy helps audit any PostgreSQL databases in your environment without log_connections setting enabled.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-      "display_name": "Disconnections should be logged for PostgreSQL database servers.",
-      "description": "This policy helps audit any PostgreSQL databases in your environment without log_disconnections enabled.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
-      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e8f3",
-      "display_name": "Log duration should be enabled for PostgreSQL database servers",
-      "description": "This policy helps audit any PostgreSQL databases in your environment without log_duration setting enabled.",
-      "category": "SQL",
-      "mode": "Indexed",
-      "effect": "AuditIfNotExists",
-      "requires_parameters": false,
-      "required_parameters": {},
-      "allowed_effects": [
-        "AuditIfNotExists",
-        "Disabled"
-      ]
-    },
-    {
       "name": "eb8a8df9-521f-3ccd-7e2c-3d1fcc812340",
       "display_name": "Review and update configuration management policies and procedures",
       "description": "CMA_C1175 - Review and update configuration management policies and procedures",
@@ -41131,7 +40952,7 @@
       "description": "This policy definition blocks resource delete operations when the caller is not authenticated via MFA. For more information, visit https://aka.ms/mfaforazure.",
       "category": "System Policy",
       "mode": "All",
-      "effect": "AuditAction",
+      "effect": "DenyAction",
       "requires_parameters": false,
       "required_parameters": {},
       "allowed_effects": [
@@ -42337,6 +42158,21 @@
       ]
     },
     {
+      "name": "fdc45cd3-cb75-43d6-8888-87a18b425e6b",
+      "display_name": "[Preview]: Microsoft Foundry projects using default-deny tool controls should not configure denied tools",
+      "description": "Helps organizations keep explicitly denied tool types, MCP endpoints, and MCP connectors out of a project's toolControls.allowedTools when toolControls.defaultAction is Deny. Other or missing default actions are compliant with this configuration check; runtime restrictions require a separate data-plane policy.",
+      "category": "Cognitive Services",
+      "mode": "Indexed",
+      "effect": "Audit",
+      "requires_parameters": false,
+      "required_parameters": {},
+      "allowed_effects": [
+        "Audit",
+        "Deny",
+        "Disabled"
+      ]
+    },
+    {
       "name": "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
       "display_name": "Public network access should be disabled for MariaDB servers",
       "description": "Disable the public network access property to improve security and ensure your Azure Database for MariaDB can only be accessed from a private endpoint. This configuration strictly disables access from any public address space outside of Azure IP range, and denies all logins that match IP or virtual network-based firewall rules.",
@@ -42742,8 +42578,19 @@
       ]
     }
   ],
-  "initiative_count": 157,
+  "initiative_count": 158,
   "initiatives": [
+    {
+      "name": "007862ee-7a5d-4c00-911b-8a29e9b1adc6",
+      "display_name": "[Preview]: Microsoft Foundry hosted agents and network guardrails should meet baseline egress restrictions",
+      "description": "Set destination and action restrictions once for network guardrail saves and hosted-agent version creation. A guardrail is a Responsible AI (RAI) policy resource. Baseline requires Enforced mode, default Deny, and permitted source endpoints when egress settings are saved; the agent check also requires an attached guardrail and checks rewrite destinations and header credentials. Defaults to Audit; effect overrides select Deny without changing runtime mode. Does not create guardrails or revoke sessions.",
+      "category": "Cognitive Services",
+      "policy_definition_names": [
+        "0cfd954d-079f-447f-91bf-89889e9d1de0",
+        "d279dbb1-e60e-4ca0-8c2f-cc7a0f46166b"
+      ],
+      "policy_definition_count": 2
+    },
     {
       "name": "03055927-78bd-4236-86c0-f36125a10dc9",
       "display_name": "NIST SP 800-171 Rev. 2",
@@ -42765,7 +42612,6 @@
         "497dff13-db2a-4c0f-8603-28fa3b331ab6",
         "385f5831-96d4-41db-9a3c-cd3af78aaae6",
         "331e8ea8-378a-410f-a2e5-ae22f38bb0da",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "7595c971-233d-4bcf-bd18-596129188c49",
         "e8eef0a8-67cf-4eb4-9386-14b0e78733d4",
@@ -42809,7 +42655,6 @@
         "037eea7a-bd0a-46c5-9a66-03aea78705d3",
         "4fa4b6c0-31ca-4c0d-b10d-24b96f62a751",
         "ee980b6d-0eca-4501-8d54-f6290fd512c3",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "5744710e-cc2f-4ee8-8809-3b11e89f4bc9",
         "b0f33259-77d7-4c9e-aac6-3aabcfae693c",
         "9daedab3-fb2d-461e-b861-71790eead4f6",
@@ -42881,7 +42726,6 @@
         "1e66c121-a66a-4b1f-9b83-0fd99bf0fc2d",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
         "013e242c-8828-4970-87b3-ab247555486d",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "82339799-d096-41ae-8538-b108becf0970",
         "feedbf84-6b99-488c-acc2-71c829aa5ffc",
         "ef2a8f2a-b3d9-49cd-a8a8-9a3aaaf647d9",
@@ -42898,7 +42742,6 @@
         "404c3081-a854-4457-ae30-26a93ef643f9",
         "6d555dd1-86f2-4f1c-8ed7-5abae7c6cbab",
         "a4af4a39-4135-47fb-b175-47fbdf85311d",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "f9d614c5-c173-4d56-95a7-b4437057d193",
@@ -42933,7 +42776,6 @@
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "6fac406b-40ca-413b-bf8e-0bf964659c25",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "295fc8b1-dc9f-4f53-9c61-3f313ceab40a",
         "a1ad735a-e96f-45d2-a7b2-9a4932cab7ec",
         "051cba44-2429-45b9-9649-46cec11c7119",
@@ -42944,7 +42786,6 @@
         "b4ac1030-89c5-4697-8e00-28b5ba6a8811",
         "ea0dfaed-95fb-448c-934e-d6e713ce393d",
         "3a58212a-c829-4f13-9872-6371df2fd0b4",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "4733ea7b-a883-42fe-8cac-97454c2a9e4a",
         "f4b53539-8df9-40e4-86c6-6b607703bd4e",
         "41425d9f-d1a5-499a-9932-f8ed8453932c",
@@ -43183,7 +43024,7 @@
         "86ecd378-a3a0-5d5b-207c-05e6aaca43fc",
         "07b42fb5-027e-5a3c-4915-9d9ef3020ec7"
       ],
-      "policy_definition_count": 432
+      "policy_definition_count": 426
     },
     {
       "name": "03de05a4-c324-4ccd-882f-a814ea8ab9ea",
@@ -43198,7 +43039,6 @@
         "ca91455f-eace-4f96-be59-e6e2c35b4816",
         "7d7be79c-23ba-4033-84dd-45e2a5ccdd67",
         "0a370ff3-6cab-4e85-8995-295fd854c5b8",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "6fac406b-40ca-413b-bf8e-0bf964659c25",
@@ -43211,7 +43051,7 @@
         "0aa61e00-0a01-4a3c-9945-e93cffedf0e6",
         "702dd420-7fcc-42c5-afe8-4026edd20fe0"
       ],
-      "policy_definition_count": 19
+      "policy_definition_count": 18
     },
     {
       "name": "046796ef-e8a7-4398-bbe9-cce970b1a3ae",
@@ -43250,7 +43090,6 @@
         "0049a6b3-a662-4f3e-8635-39cf44ace45a",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
         "d46c275d-1680-448d-b2ec-e495a3b6cc89",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "87845465-c458-45f3-af66-dcd62176f397",
         "1b8ca024-1d5c-4dec-8995-b1a932b41780",
         "0da106f2-4ca3-48e8-bc85-c638fe6aea8f",
@@ -43344,7 +43183,6 @@
         "13a6c84f-49a5-410a-b5df-5b880c3fe009",
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "b02aacc0-b073-424e-8298-42b22829ee0a",
@@ -43355,7 +43193,6 @@
         "090c7b07-b4ed-4561-ad20-e9075f3ccaff",
         "e2c1c086-2d84-4019-bff3-c44ccd95113c",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
         "c95c74d9-38fe-4f0d-af86-0c7d626a315c",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -43387,7 +43224,7 @@
         "deeddb44-9f94-4903-9fa0-081d524406e3",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 167
+      "policy_definition_count": 164
     },
     {
       "name": "06f19060-9e68-4070-92ca-f15cc126059e",
@@ -43402,9 +43239,7 @@
         "a451c1ef-c6ca-483d-87ed-f49761e3ffb5",
         "fe83a0eb-a853-422d-aac2-1bffd182c5d0",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "1b8ca024-1d5c-4dec-8995-b1a932b41780",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "e9ac8f8e-ce22-4355-8f04-99b911d6be52",
         "94e1c2ac-cbbe-4cac-a2b5-389c812dee87",
         "339353f6-2387-4a45-abe4-7f529d121046",
@@ -43438,11 +43273,6 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "ef2a8f2a-b3d9-49cd-a8a8-9a3aaaf647d9",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
         "862e97cf-49fc-4a5c-9de4-40d4e2e7c8eb",
         "58440f8a-10c5-4151-bdce-dfbaad4a20b7",
         "5450f5bd-9c72-4390-a9c4-a7aba4edfdd2",
@@ -43492,7 +43322,7 @@
         "399b2637-a50f-4f95-96f8-3a145476eb15",
         "4d24b6d4-5e53-4a4f-a7f4-618fa573ee4b"
       ],
-      "policy_definition_count": 96
+      "policy_definition_count": 89
     },
     {
       "name": "0884adba-2312-4468-abeb-5422caed1038",
@@ -43545,7 +43375,6 @@
         "041fdf14-0dd4-4ce0-83ff-de5456be0c85",
         "5fbd326d-328c-414e-a922-2d6963998962",
         "84509667-1a94-4255-9e5f-b479075c1069",
-        "bbdbb83b-cbfe-49f7-b7d1-1126630a68b7",
         "99b3bfad-aef0-476d-ae98-40861f8eae22",
         "a7c668bd-3327-474f-8fb5-8146e3e40e40",
         "8ea88471-98e1-47e4-9f63-838c990ba2f4",
@@ -43640,7 +43469,7 @@
         "9dc3e252-1cff-4ae5-bcad-5a92b7167d43",
         "1568dd08-cca0-4073-bfd8-e08a7fdc543e"
       ],
-      "policy_definition_count": 139
+      "policy_definition_count": 138
     },
     {
       "name": "095e4ed9-c835-4ab6-9439-b5644362a06c",
@@ -44448,7 +44277,6 @@
         "05938e10-cdbd-4a54-9b2b-1cbcfc141ad0",
         "0a412110-3874-9f22-187a-c7a81c8a6704",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "49dbe627-2c1e-438c-979e-dd7a39bbf81d",
         "6d8fd073-9c85-4ee2-a9d0-2e4ec9eb8912",
         "7a724864-956a-496c-b778-637cb1d762cf",
@@ -44737,7 +44565,6 @@
         "21a9766a-82a5-4747-abb5-650b6dbba6d0",
         "3375856c-3824-4e0e-ae6a-79e011dd4c47",
         "35d9882c-993d-44e6-87d2-db66ce21b636",
-        "3c14b034-bcb6-4905-94e7-5b8e98a47b65",
         "425bea59-a659-4cbb-8d31-34499bd030b8",
         "43bc7be6-5e69-4b0d-a2bb-e815557ca673",
         "4598f028-de1f-4694-8751-84dceb5f86b9",
@@ -44752,7 +44579,6 @@
         "a06d0189-92e8-4dba-b0c4-08d7669fce7d",
         "ac673a9a-f77d-4846-b2d8-a57f8e1c01dc",
         "b2982f36-99f2-4db5-8eff-283140c09693",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "c9299215-ae47-4f50-9c54-8a392f68a052",
         "ca85ef9a-741d-461d-8b7a-18c2da82c666",
         "cd870362-211d-4cad-9ad9-11e5ea4ebbc1",
@@ -44793,7 +44619,7 @@
         "a7aca53f-2ed4-4466-a25e-0b45ade68efd",
         "b7306e73-0494-83a2-31f5-280e934a8f70"
       ],
-      "policy_definition_count": 821
+      "policy_definition_count": 818
     },
     {
       "name": "179d1daa-458f-4e47-8086-2a68d0d6c38f",
@@ -44859,7 +44685,6 @@
         "b4ac1030-89c5-4697-8e00-28b5ba6a8811",
         "ea0dfaed-95fb-448c-934e-d6e713ce393d",
         "3a58212a-c829-4f13-9872-6371df2fd0b4",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "4733ea7b-a883-42fe-8cac-97454c2a9e4a",
         "f4b53539-8df9-40e4-86c6-6b607703bd4e",
         "41425d9f-d1a5-499a-9932-f8ed8453932c",
@@ -44908,7 +44733,6 @@
         "ee980b6d-0eca-4501-8d54-f6290fd512c3",
         "1d84d5fb-01f6-4d12-ba4f-4a26081d403d",
         "37e0d2fe-28a5-43d6-a273-67d37d1f5606",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "8d7e1fde-fe26-4b5f-8108-f8e432cbc2be",
         "1f314764-cb73-4fc9-b863-8eca98ac36e9",
         "ac4a19c2-fa67-49b4-8ae5-0b2e78c49457",
@@ -44932,7 +44756,6 @@
         "b0f33259-77d7-4c9e-aac6-3aabcfae693c",
         "a451c1ef-c6ca-483d-87ed-f49761e3ffb5",
         "cb510bfd-1cba-4d9f-a230-cb0976f4bb71",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "0da106f2-4ca3-48e8-bc85-c638fe6aea8f",
         "497dff13-db2a-4c0f-8603-28fa3b331ab6",
         "6e2593d9-add6-4083-9c9b-4b7d2188c899",
@@ -44968,13 +44791,10 @@
         "0e246bcf-5f6f-4f87-bc6f-775d4712c7ea",
         "1c988dd6-ade4-430f-a608-2a3e5b0a6d38",
         "d26f7642-7545-4e18-9b75-8c9bbdee3a9a",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
         "6ba6d016-e7c3-4842-b8f2-4992ebc0d72d",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -45495,7 +45315,7 @@
         "c2cb4658-44dc-9d11-3dad-7c6802dd5ba3",
         "20762f1e-85fb-31b0-a600-e833633f10fe"
       ],
-      "policy_definition_count": 693
+      "policy_definition_count": 687
     },
     {
       "name": "184a0e05-7b06-4a68-bbbe-13b8353bc613",
@@ -45579,8 +45399,6 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "245fc9df-fa96-4414-9a0b-3738c2f7341c",
@@ -45606,7 +45424,7 @@
         "6ba6d016-e7c3-4842-b8f2-4992ebc0d72d",
         "1bc02227-0cb6-4e11-8f53-eb0b22eab7e8"
       ],
-      "policy_definition_count": 102
+      "policy_definition_count": 100
     },
     {
       "name": "1a5bb27d-173f-493e-9568-eb56638dde4d",
@@ -45645,11 +45463,6 @@
         "0a370ff3-6cab-4e85-8995-295fd854c5b8",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
         "7796937f-307b-4598-941c-67d3a05ebfe7",
         "b02aacc0-b073-424e-8298-42b22829ee0a",
         "1a4e592a-6a6e-44a5-9814-e36264ca96e7",
@@ -45759,7 +45572,7 @@
         "1d39b5d9-0392-8954-8359-575ce1957d1a",
         "6f1de470-79f3-1572-866e-db0771352fc8"
       ],
-      "policy_definition_count": 144
+      "policy_definition_count": 139
     },
     {
       "name": "1bb84455-9e6e-434c-8db6-fa6d03a67e87",
@@ -45865,10 +45678,8 @@
         "a8793640-60f7-487c-b5c3-1d37215905c4",
         "438c38d2-3772-465a-a9cc-7a6666a275ce",
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "ea4d6841-2173-4317-9747-ff522a45120f",
         "abda6d70-9778-44e7-84a8-06713e6db027",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
         "df73bd95-24da-4a4f-96b9-4e8b94b402bd",
@@ -45909,7 +45720,7 @@
         "4f4f78b8-e367-4b10-a341-d9a4ad5cf1c7",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0"
       ],
-      "policy_definition_count": 131
+      "policy_definition_count": 129
     },
     {
       "name": "1ee51566-9bb4-49da-b8d2-3c06991963eb",
@@ -46027,14 +45838,11 @@
         "0da106f2-4ca3-48e8-bc85-c638fe6aea8f",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
         "2b9ad585-36bc-4615-b300-fd4435808332",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "82339799-d096-41ae-8538-b108becf0970",
         "91a78b24-f231-4a8a-8da9-02c35b2b6510",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "f9d614c5-c173-4d56-95a7-b4437057d193",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "7595c971-233d-4bcf-bd18-596129188c49",
         "89099bee-89e0-4b26-a5f4-165451757743",
@@ -46062,8 +45870,6 @@
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "2154edb9-244f-4741-9970-660785bccdaa",
         "55615ac9-af46-4a59-874e-391cc3dfb490",
         "a6abeaec-4d90-4a02-805f-6b26c4d3fbe9",
@@ -46112,7 +45918,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "b3a22bc9-66de-45fb-98fa-00f5df42f41a",
         "146412e9-005c-472b-9e48-c87b72ac229e",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
         "78215662-041e-49ed-a9dd-5385911b3a1f",
         "0c28c3fb-c244-42d5-a9bf-f35f2999577b",
         "2158ddbe-fefa-408e-b43f-d4faef8ff3b8",
@@ -46145,7 +45950,7 @@
         "fa498b91-8a7e-4710-9578-da944c68d1fe",
         "12d4fa5e-1f9f-4c21-97a9-b99b3c6611b5"
       ],
-      "policy_definition_count": 216
+      "policy_definition_count": 210
     },
     {
       "name": "24665578-506e-4c90-bb62-702323fdea76",
@@ -46374,7 +46179,6 @@
         "426c4ac9-ff17-49d0-acd7-a13c157081c0",
         "d461dd50-c8fb-4ccb-93bf-61f53b44e54d",
         "013e242c-8828-4970-87b3-ab247555486d",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "82339799-d096-41ae-8538-b108becf0970",
         "68434bd1-e14b-4031-9edb-a4adf5f84a67",
         "d922484a-8cfc-4a6b-95a4-77d6a685407f",
@@ -46533,7 +46337,7 @@
         "283a4e29-69d5-4c94-b99e-29acf003c899",
         "f86aa129-7c07-4aa4-bbf5-792d93ffd9ea"
       ],
-      "policy_definition_count": 236
+      "policy_definition_count": 235
     },
     {
       "name": "336cb876-5cb8-4795-b9d1-bd9323d3487e",
@@ -46563,22 +46367,14 @@
       "description": "Help restrict replication, replicated backups, and data processing to approved locations and security boundaries across supported Azure services.",
       "category": "Sovereignty",
       "policy_definition_names": [
-        "0473574d-2d43-4217-aefe-941fcdf7e684",
-        "4778c705-6ec3-4a0e-86bb-01b7da8a5bf4",
-        "9bf20ff2-0f28-47ea-ab41-0d070cf1d73b",
-        "28db9b68-6637-453e-afc5-1dbb3b16df1b",
-        "a2713d30-18dc-48a3-8e2f-0966c2133989",
+        "295d6c26-bbfe-4c75-9507-b36191666f27",
         "25ff226b-1747-454d-8ae2-0c11e0935753",
-        "92af37fe-f8ff-4ebd-883d-2f80cd765f8f",
-        "93fc07ef-f4b9-418a-9190-6e2628e72856",
-        "0eb02880-8961-46b2-a106-107bb2058f00",
-        "c58f681b-52c4-4935-820b-e2ced188a98c",
         "99645d66-5f63-4f02-b947-46de4e9a040e",
-        "1ab7fa8d-5574-4983-97ed-2a184ca9526e",
-        "9860282b-3c80-4538-8bd7-dbc8cf012c6e",
-        "e4bff06e-8af8-455b-8bec-58515205f65b"
+        "e4bff06e-8af8-455b-8bec-58515205f65b",
+        "2fec8fc1-07d3-4ee9-894c-7bb9950afaed",
+        "d874e353-da8f-469c-9e4c-828ec6b907cc"
       ],
-      "policy_definition_count": 14
+      "policy_definition_count": 6
     },
     {
       "name": "38916c43-6876-4971-a4b1-806aa7e55ccc",
@@ -46611,7 +46407,6 @@
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
@@ -46739,8 +46534,6 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "d8cf8476-a2ec-4916-896e-992351803c44",
@@ -46754,7 +46547,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "090c7b07-b4ed-4561-ad20-e9075f3ccaff",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
         "c95c74d9-38fe-4f0d-af86-0c7d626a315c",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -46792,7 +46584,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 205
+      "policy_definition_count": 201
     },
     {
       "name": "3937f550-eedd-4639-9c5e-294358be442e",
@@ -46859,26 +46651,6 @@
       "policy_definition_count": 1
     },
     {
-      "name": "3c28c64f-9636-46e3-8ae6-8e585b85870e",
-      "display_name": "Control the use of PostgreSQL in Mission Platforms",
-      "description": "This policy applies exclusively to Mission Platform products and services; usage outside of these scopes is not supported. This initiative enforces PostgreSQL boundary protections to maintain security and compliance requirements. For more information, visit https://aka.ms/mission-platforms",
-      "category": "Mission",
-      "policy_definition_names": [
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e8f3",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
-        "db048e65-913c-49f9-bb5f-1084184671d3",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b"
-      ],
-      "policy_definition_count": 11
-    },
-    {
       "name": "3e0c67fc-8c7c-406c-89bd-6b6bdc986a22",
       "display_name": "SWIFT CSP-CSCF v2020",
       "description": "This initiative includes audit and virtual machine extension deployment policies that address a subset of SWIFT CSP-CSCF v2020 controls. Additional policies will be added in upcoming releases. For more information, visit https://aka.ms/swift2020-init.",
@@ -46940,7 +46712,6 @@
         "33602e78-35e3-4f06-17fb-13dd887448e4",
         "af5ff768-a34b-720e-1224-e6b3214f3ba6",
         "82339799-d096-41ae-8538-b108becf0970",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
         "013e242c-8828-4970-87b3-ab247555486d",
         "fc26e2fd-3149-74b4-5988-d64bb90f8ef7",
@@ -47049,7 +46820,6 @@
         "518eafdd-08e5-37a9-795b-15a8d798056d",
         "f9d614c5-c173-4d56-95a7-b4437057d193",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "a4af4a39-4135-47fb-b175-47fbdf85311d",
         "6d555dd1-86f2-4f1c-8ed7-5abae7c6cbab",
         "5752e6d6-1206-46d8-8ab1-ecc2f71a8112",
@@ -47072,7 +46842,6 @@
         "67121cc7-ff39-4ab8-b7e3-95b84dab487d",
         "5b9159ae-1701-4a6f-9a7a-aa9c8ddd0580",
         "1f905d99-2ab7-462c-a6b0-f709acca6c8f",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "0a370ff3-6cab-4e85-8995-295fd854c5b8",
         "98728c90-32c7-4049-8429-847dc0f4fe37",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
@@ -47244,7 +47013,7 @@
         "c2cb4658-44dc-9d11-3dad-7c6802dd5ba3",
         "4f23967c-a74b-9a09-9dc2-f566f61a87b9"
       ],
-      "policy_definition_count": 306
+      "policy_definition_count": 303
     },
     {
       "name": "42346945-b531-41d8-9e46-f95057672e88",
@@ -47323,7 +47092,6 @@
         "8af8f826-edcb-4178-b35f-851ea6fea615",
         "98728c90-32c7-4049-8429-847dc0f4fe37",
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
         "1221c620-d201-468c-81e7-2817e6107e84",
@@ -47385,7 +47153,6 @@
         "146412e9-005c-472b-9e48-c87b72ac229e",
         "72650e9f-97bc-4b2a-ab5f-9781a9fcecbc",
         "32e6bbec-16b6-44c2-be37-c5b672d103cf",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "82067dbb-e53b-4e06-b631-546d197452d9",
         "a8793640-60f7-487c-b5c3-1d37215905c4",
@@ -47398,15 +47165,12 @@
         "438c38d2-3772-465a-a9cc-7a6666a275ce",
         "95bccee9-a7f8-4bec-9ee9-62c3473701fc",
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "d8cf8476-a2ec-4916-896e-992351803c44",
         "af99038c-02fd-4a2f-ac24-386b62bf32de",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
         "044985bb-afe1-42cd-8a36-9d5d42424537",
         "ea4d6841-2173-4317-9747-ff522a45120f",
         "abda6d70-9778-44e7-84a8-06713e6db027",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "0fea8f8a-4169-495d-8307-30ec335f387d",
         "bfecdea6-31c4-4045-ad42-71b9dc87247d",
@@ -47432,7 +47196,7 @@
         "7bdb79ea-16b8-453e-4ca4-ad5b16012414",
         "013e242c-8828-4970-87b3-ab247555486d"
       ],
-      "policy_definition_count": 179
+      "policy_definition_count": 174
     },
     {
       "name": "42b8ef37-b724-4e24-bbc8-7a7708edfe00",
@@ -47483,7 +47247,6 @@
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
@@ -47591,7 +47354,6 @@
         "34f95f76-5386-4de7-b824-0d8478470c9d",
         "8ac833bd-f505-48d5-887e-c993a1d3eea0",
         "a6fb4358-5bf4-4ad7-ba82-2cd2f41ce5e9",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "e15effd4-2278-4c65-a0da-4d6f6d1890e2",
         "7926a6d1-b268-4586-8197-e8ae90c877d7",
@@ -47614,8 +47376,6 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "d8cf8476-a2ec-4916-896e-992351803c44",
@@ -47628,7 +47388,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "090c7b07-b4ed-4561-ad20-e9075f3ccaff",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
         "c95c74d9-38fe-4f0d-af86-0c7d626a315c",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -47666,7 +47425,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 208
+      "policy_definition_count": 203
     },
     {
       "name": "470a962c-86a0-433b-803a-3c176b5ce79c",
@@ -47700,13 +47459,7 @@
         "a6fb4358-5bf4-4ad7-ba82-2cd2f41ce5e9",
         "17k78e20-9358-41c9-923c-fb736d382a12",
         "89099bee-89e0-4b26-a5f4-165451757743",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "5e1de0e3-42cb-4ebc-a86d-61d0c619ca48",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "58440f8a-10c5-4151-bdce-dfbaad4a20b7",
         "6fac406b-40ca-413b-bf8e-0bf964659c25",
         "cf820ca0-f99e-4f3e-84fb-66e913812d21",
@@ -47728,7 +47481,7 @@
         "cb510bfd-1cba-4d9f-a230-cb0976f4bb71",
         "0e60b895-3786-45da-8377-9c6b4b6ac5f9"
       ],
-      "policy_definition_count": 53
+      "policy_definition_count": 47
     },
     {
       "name": "48da5be7-5507-4c72-99a3-7b74141147c1",
@@ -47855,7 +47608,6 @@
       "policy_definition_names": [
         "2154edb9-244f-4741-9970-660785bccdaa",
         "a049bf77-880b-470f-ba6d-9f21c530cf83",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "6edd7eda-6dd8-40f7-810d-67160c639cd9",
         "f39f5f49-4abf-44de-8c70-0756997bfb51",
         "b8564268-eb4a-4337-89be-a19db070c59d",
@@ -47909,7 +47661,6 @@
         "ca91455f-eace-4f96-be59-e6e2c35b4816",
         "1fafeaf6-7927-4059-a50a-8eb2a7a6f2b5",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "f4b53539-8df9-40e4-86c6-6b607703bd4e",
         "1c06e275-d63d-4540-b761-71f364c2111d",
         "d0793b48-0edc-4296-a390-4c75d1bdfd71",
@@ -47980,7 +47731,6 @@
         "501541f7-f7e7-4cd6-868c-4190fdad3ac9",
         "6ba6d016-e7c3-4842-b8f2-4992ebc0d72d",
         "037eea7a-bd0a-46c5-9a66-03aea78705d3",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "86efb160-8de7-451d-bc08-5d475b0aadae",
         "67121cc7-ff39-4ab8-b7e3-95b84dab487d",
         "87ba29ef-1ab3-4d82-b763-87fcd4f531f7",
@@ -47991,7 +47741,6 @@
         "c349d81b-9985-44ae-a8da-ff98d108ede8",
         "3657f5a0-770e-44a3-b44e-9431ba1e9735",
         "fc4d8e41-e223-45ea-9bf5-eada37891d87",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "fb74e86f-d351-4b8d-b034-93da7391c01f",
         "17k78e20-9358-41c9-923c-fb736d382a12",
         "22bee202-a82f-4305-9a2a-6d7f44d4dedb",
@@ -48061,14 +47810,12 @@
         "4733ea7b-a883-42fe-8cac-97454c2a9e4a",
         "41425d9f-d1a5-499a-9932-f8ed8453932c",
         "6d555dd1-86f2-4f1c-8ed7-5abae7c6cbab",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "b4330a05-a843-4bc8-bf9a-cacce50c67f4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
         "df49d893-a74c-421d-bc95-c663042e5b80",
-        "a2d0e922-65d0-40c4-8f87-ea6da2d307a2",
-        "48af4db5-9b8b-401c-8e74-076be876a430"
+        "a2d0e922-65d0-40c4-8f87-ea6da2d307a2"
       ],
-      "policy_definition_count": 214
+      "policy_definition_count": 208
     },
     {
       "name": "4f4dba0f-a5ee-494b-8df7-f9727dea6f37",
@@ -48131,7 +47878,6 @@
         "009a0c92-f5b4-4776-9b66-4ed2b4775563",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "7595c971-233d-4bcf-bd18-596129188c49",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "c9299215-ae47-4f50-9c54-8a392f68a052",
         "5e1de0e3-42cb-4ebc-a86d-61d0c619ca48",
         "2a1a9cdf-e04d-429a-8416-3bfb72a1b26f",
@@ -48198,7 +47944,6 @@
         "71ef260a-8f18-47b7-abcb-62d0673d94dc",
         "78215662-041e-49ed-a9dd-5385911b3a1f",
         "b3a22bc9-66de-45fb-98fa-00f5df42f41a",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
         "e96a9a5f-07ca-471b-9bc5-6a0f33cbd68f",
         "8ac833bd-f505-48d5-887e-c993a1d3eea0",
         "4f11b553-d42e-4e3a-89be-32ca364cad4c",
@@ -48233,19 +47978,16 @@
         "d0793b48-0edc-4296-a390-4c75d1bdfd71",
         "0fea8f8a-4169-495d-8307-30ec335f387d",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "f6de0be7-9a8a-4b8a-b349-43cf02d22f7c",
         "bb91dfba-c30d-4263-9add-9c2384e659a6",
         "22bee202-a82f-4305-9a2a-6d7f44d4dedb",
         "1b8ca024-1d5c-4dec-8995-b1a932b41780",
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "404c3081-a854-4457-ae30-26a93ef643f9",
         "34c877ad-507e-4c82-993e-3452a6e0ad3c",
         "e71308d3-144b-4262-b144-efdc3cc90517",
         "a7aca53f-2ed4-4466-a25e-0b45ade68efd",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
         "a1817ec0-a368-432a-8057-8371e17ac6ee",
         "055aa869-bc98-4af8-bafc-23f1ab6ffe2c",
         "564feb30-bf6a-4854-b4bb-0d2d2d1e6c66",
@@ -48266,7 +48008,6 @@
         "0b60c0b2-2dc2-4e1c-b5c9-abbed971de53",
         "1e66c121-a66a-4b1f-9b83-0fd99bf0fc2d",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "a7ff3161-0087-490a-9ad9-ad6217f4f43a",
         "617c02be-7f02-4efd-8836-3180d47b6c68",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
@@ -48276,8 +48017,6 @@
         "91a78b24-f231-4a8a-8da9-02c35b2b6510",
         "a451c1ef-c6ca-483d-87ed-f49761e3ffb5",
         "a6fb4358-5bf4-4ad7-ba82-2cd2f41ce5e9",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "245fc9df-fa96-4414-9a0b-3738c2f7341c",
         "f9be5368-9bf5-4b84-9e0a-7850da98bb46",
@@ -48293,7 +48032,7 @@
         "c6283572-73bb-4deb-bf2c-7a2b8f7462cb",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6"
       ],
-      "policy_definition_count": 205
+      "policy_definition_count": 197
     },
     {
       "name": "4fcabc2a-30b2-4ba5-9fbb-b1a4e08fb721",
@@ -48328,7 +48067,6 @@
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
@@ -48459,8 +48197,6 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "d8cf8476-a2ec-4916-896e-992351803c44",
@@ -48474,7 +48210,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "090c7b07-b4ed-4561-ad20-e9075f3ccaff",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
         "c95c74d9-38fe-4f0d-af86-0c7d626a315c",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -48513,7 +48248,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 211
+      "policy_definition_count": 207
     },
     {
       "name": "4fd005fd-51be-478f-a8fb-149d48b20d48",
@@ -48643,7 +48378,6 @@
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
@@ -48759,7 +48493,6 @@
         "34f95f76-5386-4de7-b824-0d8478470c9d",
         "8ac833bd-f505-48d5-887e-c993a1d3eea0",
         "a6fb4358-5bf4-4ad7-ba82-2cd2f41ce5e9",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "e15effd4-2278-4c65-a0da-4d6f6d1890e2",
         "7926a6d1-b268-4586-8197-e8ae90c877d7",
@@ -48782,8 +48515,6 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "7bdb79ea-16b8-453e-4ca4-ad5b16012414",
@@ -48798,7 +48529,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "090c7b07-b4ed-4561-ad20-e9075f3ccaff",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
         "c95c74d9-38fe-4f0d-af86-0c7d626a315c",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -48837,7 +48567,7 @@
         "deeddb44-9f94-4903-9fa0-081d524406e3",
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9"
       ],
-      "policy_definition_count": 219
+      "policy_definition_count": 214
     },
     {
       "name": "55634457-45e5-473f-b5c5-55cef2b20b52",
@@ -48851,6 +48581,17 @@
         "6f4374d1-455b-4f14-83d9-3bf5133c5bb5"
       ],
       "policy_definition_count": 4
+    },
+    {
+      "name": "559ddc5c-0143-4274-a099-089e4f08e30c",
+      "display_name": "[Preview]: Microsoft Foundry projects, agents, and toolboxes should only use approved tools",
+      "description": "Helps organizations govern tools configured on Microsoft Foundry projects and used by agents and toolboxes with shared approved tool types, MCP endpoints, and MCP connectors. Learn more at https://aka.ms/azureaifoundry.",
+      "category": "Cognitive Services",
+      "policy_definition_names": [
+        "28ac7e41-28d9-425f-9659-3e127cbc2eb4",
+        "e7352ad2-6c86-4a07-9573-47f67b557ba8"
+      ],
+      "policy_definition_count": 2
     },
     {
       "name": "5757cf73-35d1-46d4-8c78-17b7ddd6076a",
@@ -48910,7 +48651,6 @@
         "0a412110-3874-9f22-187a-c7a81c8a6704",
         "82339799-d096-41ae-8538-b108becf0970",
         "8ac833bd-f505-48d5-887e-c993a1d3eea0",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "e15effd4-2278-4c65-a0da-4d6f6d1890e2",
         "7926a6d1-b268-4586-8197-e8ae90c877d7",
         "12d4fa5e-1f9f-4c21-97a9-b99b3c6611b5",
@@ -48919,13 +48659,10 @@
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
         "d38668f5-d155-42c7-ab3d-9b57b50f8fbf",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "3ff60f98-7fa4-410a-9f7f-0b00f5afdbdd",
         "0fea8f8a-4169-495d-8307-30ec335f387d",
@@ -48948,7 +48685,7 @@
         "deeddb44-9f94-4903-9fa0-081d524406e3",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 89
+      "policy_definition_count": 85
     },
     {
       "name": "5e4ee281-95a3-442a-bb2a-5ef68cf5181a",
@@ -48978,7 +48715,6 @@
         "5450f5bd-9c72-4390-a9c4-a7aba4edfdd2",
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
         "f4b53539-8df9-40e4-86c6-6b607703bd4e",
         "0aa61e00-0a01-4a3c-9945-e93cffedf0e6",
@@ -49027,26 +48763,7 @@
         "f8d36e2f-389b-4ee4-898d-21aeb69a0f45",
         "b5ec538c-daa0-4006-8596-35468b9148e8"
       ],
-      "policy_definition_count": 58
-    },
-    {
-      "name": "5eaa16b4-81f2-4354-aef3-2d77288e396e",
-      "display_name": "[Preview]: Control the use of PostgreSql in a Virtual Enclave",
-      "description": "This initiative deploys Azure policies for PostgreSql ensuring boundary protection of this resource while it operates within the logically separated structure of Azure Virtual Enclaves. https://aka.ms/VirtualEnclaves",
-      "category": "VirtualEnclaves",
-      "policy_definition_names": [
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e8f3",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
-        "db048e65-913c-49f9-bb5f-1084184671d3"
-      ],
-      "policy_definition_count": 10
+      "policy_definition_count": 57
     },
     {
       "name": "60205a79-6280-4e20-a147-e2011e09dc78",
@@ -49080,7 +48797,6 @@
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
@@ -49192,7 +48908,6 @@
         "34f95f76-5386-4de7-b824-0d8478470c9d",
         "8ac833bd-f505-48d5-887e-c993a1d3eea0",
         "a6fb4358-5bf4-4ad7-ba82-2cd2f41ce5e9",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "e15effd4-2278-4c65-a0da-4d6f6d1890e2",
         "7926a6d1-b268-4586-8197-e8ae90c877d7",
@@ -49217,8 +48932,6 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "7bdb79ea-16b8-453e-4ca4-ad5b16012414",
@@ -49233,7 +48946,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "090c7b07-b4ed-4561-ad20-e9075f3ccaff",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
         "c95c74d9-38fe-4f0d-af86-0c7d626a315c",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -49274,7 +48986,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 219
+      "policy_definition_count": 214
     },
     {
       "name": "612b5213-9160-4969-8578-1518bd2a000c",
@@ -49307,12 +49019,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "ef2a8f2a-b3d9-49cd-a8a8-9a3aaaf647d9",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
         "1f314764-cb73-4fc9-b863-8eca98ac36e9",
         "0a370ff3-6cab-4e85-8995-295fd854c5b8",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
@@ -49443,7 +49150,7 @@
         "1d39b5d9-0392-8954-8359-575ce1957d1a",
         "b8dad106-6444-5f55-307e-1e1cc9723e39"
       ],
-      "policy_definition_count": 160
+      "policy_definition_count": 155
     },
     {
       "name": "62329546-775b-4a3d-a4cb-eb4bb990d2c0",
@@ -49552,7 +49259,6 @@
         "08a6b96f-576e-47a2-8511-119a212d344d",
         "1760f9d4-7206-436e-a28f-d9f3a5c8a227",
         "1fd32ebd-e4c3-4e13-a54a-d7422d4d95f6",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "3a58212a-c829-4f13-9872-6371df2fd0b4",
         "fc4d8e41-e223-45ea-9bf5-eada37891d87",
         "d9da03a1-f3c3-412a-9709-947156872263",
@@ -49583,14 +49289,12 @@
         "399b2637-a50f-4f95-96f8-3a145476eb15",
         "4d24b6d4-5e53-4a4f-a7f4-618fa573ee4b",
         "5752e6d6-1206-46d8-8ab1-ecc2f71a8112",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "f9d614c5-c173-4d56-95a7-b4437057d193",
         "051cba44-2429-45b9-9649-46cec11c7119",
         "0a370ff3-6cab-4e85-8995-295fd854c5b8",
         "0aa61e00-0a01-4a3c-9945-e93cffedf0e6",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "1f68a601-6e6d-4e42-babf-3f643a047ea2",
         "1f905d99-2ab7-462c-a6b0-f709acca6c8f",
         "1fafeaf6-7927-4059-a50a-8eb2a7a6f2b5",
@@ -49642,7 +49346,6 @@
         "9830b652-8523-49cc-b1b3-e17dce1127ca",
         "a049bf77-880b-470f-ba6d-9f21c530cf83",
         "b0f33259-77d7-4c9e-aac6-3aabcfae693c",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "b8564268-eb4a-4337-89be-a19db070c59d",
         "bb91dfba-c30d-4263-9add-9c2384e659a6",
         "ca610c1d-041c-4332-9d88-7ed3094967c7",
@@ -49694,7 +49397,6 @@
         "51c1490f-3319-459c-bbbc-7f391bbed753",
         "258823f2-4595-4b52-b333-cc96192710d8",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "82339799-d096-41ae-8538-b108becf0970",
         "0a15ec92-a229-4763-bb14-0ea34a568f8d",
         "febd0533-8e55-448f-b837-bd0e06f16469",
@@ -49754,7 +49456,7 @@
         "679da822-78a7-4eff-8fff-a899454a9970",
         "9d0b6ea4-93e2-4578-bf2f-6bb17d22b4bc"
       ],
-      "policy_definition_count": 227
+      "policy_definition_count": 222
     },
     {
       "name": "6d220abf-cf6f-4b17-8f7e-0644c4cc84b4",
@@ -49814,7 +49516,6 @@
         "95bccee9-a7f8-4bec-9ee9-62c3473701fc",
         "13a6c84f-49a5-410a-b5df-5b880c3fe009",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
         "d38668f5-d155-42c7-ab3d-9b57b50f8fbf",
@@ -49834,7 +49535,7 @@
         "0a075868-4c26-42ef-914c-5bc007359560",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 71
+      "policy_definition_count": 70
     },
     {
       "name": "7326812a-86a4-40c8-af7c-8945de9c4913",
@@ -49878,7 +49579,6 @@
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
         "67121cc7-ff39-4ab8-b7e3-95b84dab487d",
         "4d24b6d4-5e53-4a4f-a7f4-618fa573ee4b",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "0e246bcf-5f6f-4f87-bc6f-775d4712c7ea",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
@@ -49892,7 +49592,6 @@
         "0049a6b3-a662-4f3e-8635-39cf44ace45a",
         "fc9b3da7-8347-4380-8e70-0a0361d8dedd",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "87845465-c458-45f3-af66-dcd62176f397",
         "e6955644-301c-44b5-a4c4-528577de6861",
         "630c64f9-8b6b-4c64-b511-6544ceff6fd6",
@@ -50011,7 +49710,6 @@
         "8ac833bd-f505-48d5-887e-c993a1d3eea0",
         "1ee56206-5dd1-42ab-b02d-8aae8b1634ce",
         "a6fb4358-5bf4-4ad7-ba82-2cd2f41ce5e9",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "e15effd4-2278-4c65-a0da-4d6f6d1890e2",
         "7926a6d1-b268-4586-8197-e8ae90c877d7",
@@ -50044,8 +49742,6 @@
         "ac4a19c2-fa67-49b4-8ae5-0b2e78c49457",
         "3657f5a0-770e-44a3-b44e-9431ba1e9735",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "1c06e275-d63d-4540-b761-71f364c2111d",
@@ -50065,7 +49761,6 @@
         "e2c1c086-2d84-4019-bff3-c44ccd95113c",
         "f39f5f49-4abf-44de-8c70-0756997bfb51",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
         "c95c74d9-38fe-4f0d-af86-0c7d626a315c",
         "6fac406b-40ca-413b-bf8e-0bf964659c25",
@@ -50122,7 +49817,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "501541f7-f7e7-4cd6-868c-4190fdad3ac9"
       ],
-      "policy_definition_count": 279
+      "policy_definition_count": 273
     },
     {
       "name": "7379ef4c-89b0-48b6-a5cc-fd3a75eaef93",
@@ -50140,7 +49835,6 @@
         "8b0323be-cc25-4b61-935d-002c3798c6ea",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "7595c971-233d-4bcf-bd18-596129188c49",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "df39c015-56a4-45de-b4a3-efe77bed320d",
         "0d40b058-9f95-4a19-93e3-9b0330baa2a3",
         "9830b652-8523-49cc-b1b3-e17dce1127ca",
@@ -50159,7 +49853,7 @@
         "72d11df1-dd8a-41f7-8925-b05b960ebafc",
         "687aa49d-0982-40f8-bf6b-66d1da97a04b"
       ],
-      "policy_definition_count": 28
+      "policy_definition_count": 27
     },
     {
       "name": "7499005e-df5a-45d9-810f-041cf346678c",
@@ -50192,7 +49886,6 @@
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
@@ -50315,8 +50008,6 @@
         "13a6c84f-49a5-410a-b5df-5b880c3fe009",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "245fc9df-fa96-4414-9a0b-3738c2f7341c",
@@ -50327,7 +50018,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "090c7b07-b4ed-4561-ad20-e9075f3ccaff",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "b954148f-4c11-4c38-8221-be76711e194a",
@@ -50360,7 +50050,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 192
+      "policy_definition_count": 188
     },
     {
       "name": "770977b7-fceb-4c16-9d09-b7484fb8eef2",
@@ -50372,7 +50062,6 @@
         "81e74cea-30fd-40d5-802f-d72103c2aaaa",
         "f655e522-adff-494d-95c2-52d4f6d56a42",
         "3dc5edcd-002d-444c-b216-e123bbfa37c0",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "f4b53539-8df9-40e4-86c6-6b607703bd4e",
         "0aa61e00-0a01-4a3c-9945-e93cffedf0e6",
         "56a5ee18-2ae6-4810-86f7-18e39ce5629b",
@@ -50387,7 +50076,7 @@
         "b5ec538c-daa0-4006-8596-35468b9148e8",
         "4f4f78b8-e367-4b10-a341-d9a4ad5cf1c7"
       ],
-      "policy_definition_count": 18
+      "policy_definition_count": 17
     },
     {
       "name": "77b391e3-2d5d-40c3-83bf-65c846b3c6a3",
@@ -50777,7 +50466,6 @@
         "2913021d-f2fd-4f3d-b958-22354e2bdbcb",
         "7fe3b40f-802b-4cdd-8bd4-fd799c948cc2",
         "82339799-d096-41ae-8538-b108becf0970",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "deeddb44-9f94-4903-9fa0-081d524406e3",
         "11e3da8c-1d68-4392-badd-0ff3c43ab5b0",
         "1bc02227-0cb6-4e11-8f53-eb0b22eab7e8",
@@ -50806,7 +50494,6 @@
         "4da35fc9-c9e7-4960-aec9-797fe7d9051d",
         "f9d614c5-c173-4d56-95a7-b4437057d193",
         "3657f5a0-770e-44a3-b44e-9431ba1e9735",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
         "98728c90-32c7-4049-8429-847dc0f4fe37",
         "501541f7-f7e7-4cd6-868c-4190fdad3ac9",
@@ -50816,8 +50503,6 @@
         "1fafeaf6-7927-4059-a50a-8eb2a7a6f2b5",
         "ea0dfaed-95fb-448c-934e-d6e713ce393d",
         "2f080164-9f4d-497e-9db6-416dc9f7b48a",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
         "b5ec538c-daa0-4006-8596-35468b9148e8",
         "4733ea7b-a883-42fe-8cac-97454c2a9e4a",
         "a451c1ef-c6ca-483d-87ed-f49761e3ffb5",
@@ -50834,12 +50519,10 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "89099bee-89e0-4b26-a5f4-165451757743",
         "6d555dd1-86f2-4f1c-8ed7-5abae7c6cbab",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "6fac406b-40ca-413b-bf8e-0bf964659c25",
         "41388f1c-2db0-4c25-95b2-35d7f5ccbfa9",
         "d550e854-df1a-4de9-bf44-cd894b39a95e",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
         "b02aacc0-b073-424e-8298-42b22829ee0a",
         "94e1c2ac-cbbe-4cac-a2b5-389c812dee87",
         "cee51871-e572-4576-855c-047c820360f0",
@@ -50860,10 +50543,8 @@
         "55615ac9-af46-4a59-874e-391cc3dfb490",
         "a6abeaec-4d90-4a02-805f-6b26c4d3fbe9",
         "1f68a601-6e6d-4e42-babf-3f643a047ea2",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e8f3",
         "fbb99e8e-e444-4da0-9ff1-75c92f5a85b2",
         "e15effd4-2278-4c65-a0da-4d6f6d1890e2",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "d461a302-a187-421a-89ac-84acdb4edc04",
         "bfecdea6-31c4-4045-ad42-71b9dc87247d",
         "0049a6b3-a662-4f3e-8635-39cf44ace45a",
@@ -50873,7 +50554,7 @@
         "56fd377d-098c-4f02-8406-81eb055902b8",
         "564feb30-bf6a-4854-b4bb-0d2d2d1e6c66"
       ],
-      "policy_definition_count": 112
+      "policy_definition_count": 104
     },
     {
       "name": "80307b86-ab81-45ab-bf4f-4e0b93cf3dd5",
@@ -50951,7 +50632,6 @@
         "3ec48f10-33fc-40d2-aaf2-028c4f7bbd02",
         "bd0079c6-6f2d-42f4-9cee-e23930968f10",
         "e1598217-5ff1-4978-b51d-f0238e100019",
-        "3d7d0cc7-bd72-4f41-bf55-0be57faa3883",
         "3372b9c2-d179-4190-9f0c-e6f6304d0e93",
         "059e6dd0-544a-4c93-abad-b3ad77667339",
         "dcb324b0-3bfa-4df4-b476-64122bde219e",
@@ -51046,7 +50726,7 @@
         "58cb2d8e-623c-4557-bb4e-0b64cb41ec55",
         "ffe49e3d-50dd-4137-8fe5-6877c4384b69"
       ],
-      "policy_definition_count": 139
+      "policy_definition_count": 138
     },
     {
       "name": "8791506a-dec4-497a-a83f-3abfde37c400",
@@ -51079,7 +50759,6 @@
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
@@ -51203,8 +50882,6 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "7bdb79ea-16b8-453e-4ca4-ad5b16012414",
@@ -51219,7 +50896,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "090c7b07-b4ed-4561-ad20-e9075f3ccaff",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
         "c95c74d9-38fe-4f0d-af86-0c7d626a315c",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -51256,7 +50932,7 @@
         "deeddb44-9f94-4903-9fa0-081d524406e3",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 201
+      "policy_definition_count": 197
     },
     {
       "name": "8827e48e-f234-408b-9c00-22f6b54c8b79",
@@ -52120,23 +51796,17 @@
         "339353f6-2387-4a45-abe4-7f529d121046",
         "fb893a29-21bb-418c-a157-e99480ec364c",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "0a370ff3-6cab-4e85-8995-295fd854c5b8",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
         "17k78e20-9358-41c9-923c-fb736d382a12",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
         "1b8ca024-1d5c-4dec-8995-b1a932b41780",
         "1f314764-cb73-4fc9-b863-8eca98ac36e9",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "28b0b1e5-17ba-4963-a7a4-5a1ab4400a0b",
         "32e6bbec-16b6-44c2-be37-c5b672d103cf",
         "3375856c-3824-4e0e-ae6a-79e011dd4c47",
         "3a58212a-c829-4f13-9872-6371df2fd0b4",
-        "3c14b034-bcb6-4905-94e7-5b8e98a47b65",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
         "5e1de0e3-42cb-4ebc-a86d-61d0c619ca48",
         "7595c971-233d-4bcf-bd18-596129188c49",
         "7698e800-9299-47a6-b3b6-5a0fee576eed",
@@ -52148,18 +51818,12 @@
         "a8793640-60f7-487c-b5c3-1d37215905c4",
         "a9934fd7-29f2-4e6d-ab3d-607ea38e9079",
         "b219b9cf-f672-4f96-9ab0-f5a3ac5e1c13",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "b79fa14e-238a-4c2d-b376-442ce508fc84",
         "c9299215-ae47-4f50-9c54-8a392f68a052",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "d38fc420-0735-4ef3-ac11-c806f651a570",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
         "dfbd9a64-6114-48de-a47d-90574dc2e489",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e8f3",
         "ef2a8f2a-b3d9-49cd-a8a8-9a3aaaf647d9",
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
         "0e07b2e9-6cd9-4c40-9ccb-52817b95133b",
@@ -52170,7 +51834,7 @@
         "bf045164-79ba-4215-8f95-f8048dc1780b",
         "c9d007d0-c057-4772-b18c-01e546713bcd"
       ],
-      "policy_definition_count": 182
+      "policy_definition_count": 170
     },
     {
       "name": "9b8d8228-e8cc-4c95-8d98-47f32df40b5e",
@@ -52236,7 +51900,6 @@
         "72650e9f-97bc-4b2a-ab5f-9781a9fcecbc",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "ee984370-154a-4ee8-9726-19d900e56fc0",
         "e71308d3-144b-4262-b144-efdc3cc90517",
@@ -52358,7 +52021,6 @@
         "f85bf3e0-d513-442e-89c3-1784ad63382b",
         "0da106f2-4ca3-48e8-bc85-c638fe6aea8f",
         "bf16e0bb-31e1-4646-8202-60a235cc7e74",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
         "a9b99dd8-06c5-4317-8629-9d86a3c6e7d9",
         "67e010c1-640d-438e-a3a5-feaccb533a98",
         "e345b6c3-24bd-4c93-9bbb-7e5e49a17b78",
@@ -52366,7 +52028,6 @@
         "f2143251-70de-4e81-87a8-36cee5a2f29d",
         "81e74cea-30fd-40d5-802f-d72103c2aaaa",
         "3dc5edcd-002d-444c-b216-e123bbfa37c0",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "f4b53539-8df9-40e4-86c6-6b607703bd4e",
         "0aa61e00-0a01-4a3c-9945-e93cffedf0e6",
         "75c4f823-d65c-4f29-a733-01d0077fdbcb",
@@ -52406,7 +52067,6 @@
         "8ac833bd-f505-48d5-887e-c993a1d3eea0",
         "e15effd4-2278-4c65-a0da-4d6f6d1890e2",
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
         "78215662-041e-49ed-a9dd-5385911b3a1f",
         "5d4e3c65-4873-47be-94f3-6f8b953a3598",
@@ -52416,7 +52076,7 @@
         "fc26e2fd-3149-74b4-5988-d64bb90f8ef7",
         "7bdb79ea-16b8-453e-4ca4-ad5b16012414"
       ],
-      "policy_definition_count": 201
+      "policy_definition_count": 197
     },
     {
       "name": "a169a624-5599-4385-a696-c8d643089fab",
@@ -52729,7 +52389,6 @@
         "404c3081-a854-4457-ae30-26a93ef643f9",
         "6d555dd1-86f2-4f1c-8ed7-5abae7c6cbab",
         "a4af4a39-4135-47fb-b175-47fbdf85311d",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "f9d614c5-c173-4d56-95a7-b4437057d193",
@@ -52952,7 +52611,6 @@
         "d38fc420-0735-4ef3-ac11-c806f651a570",
         "82339799-d096-41ae-8538-b108becf0970",
         "4f23967c-a74b-9a09-9dc2-f566f61a87b9",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
         "013e242c-8828-4970-87b3-ab247555486d",
         "0015ea4d-51ff-4ce3-8d8c-f3f8f0179a56",
@@ -53011,7 +52669,7 @@
         "e6955644-301c-44b5-a4c4-528577de6861",
         "bf16e0bb-31e1-4646-8202-60a235cc7e74"
       ],
-      "policy_definition_count": 586
+      "policy_definition_count": 584
     },
     {
       "name": "a3d07baa-2640-4810-9814-c8c4bbfc21a6",
@@ -53035,7 +52693,6 @@
         "1b8ca024-1d5c-4dec-8995-b1a932b41780",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
         "797b37f7-06b8-444c-b1ad-fc62867f335a",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "cbd11fd3-3002-4907-b6c8-579f0e700e13",
         "0602787f-9896-402a-a6e1-39ee63ee435e",
         "1adadefe-5f21-44f7-b931-a59b54ccdb45",
@@ -53080,7 +52737,7 @@
         "9dfea752-dd46-4766-aed1-c355fa93fb91",
         "f5727640-3711-4df4-bce5-3ba3ad4bad85"
       ],
-      "policy_definition_count": 60
+      "policy_definition_count": 59
     },
     {
       "name": "a4087154-2edb-4329-b56a-1cc986807f3c",
@@ -53112,7 +52769,6 @@
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
@@ -53219,7 +52875,6 @@
         "34f95f76-5386-4de7-b824-0d8478470c9d",
         "8ac833bd-f505-48d5-887e-c993a1d3eea0",
         "a6fb4358-5bf4-4ad7-ba82-2cd2f41ce5e9",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "e15effd4-2278-4c65-a0da-4d6f6d1890e2",
         "7926a6d1-b268-4586-8197-e8ae90c877d7",
@@ -53239,8 +52894,6 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "2835b622-407b-4114-9198-6f7064cbe0dc",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
@@ -53288,7 +52941,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 199
+      "policy_definition_count": 195
     },
     {
       "name": "a55e4a7e-1b9c-43ef-b4b3-642f303804d6",
@@ -53361,11 +53014,9 @@
         "3cf2ab00-13f1-4d0c-8971-2ac904541a7e",
         "0820b7b9-23aa-4725-a1ce-ae4558f718e5",
         "0e60b895-3786-45da-8377-9c6b4b6ac5f9",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
         "0e246bcf-5f6f-4f87-bc6f-775d4712c7ea",
         "d63edb4a-c612-454d-b47d-191a724fcbf0",
         "7698e800-9299-47a6-b3b6-5a0fee576eed",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "e9ac8f8e-ce22-4355-8f04-99b911d6be52",
         "94e1c2ac-cbbe-4cac-a2b5-389c812dee87",
         "32e6bbec-16b6-44c2-be37-c5b672d103cf",
@@ -53400,12 +53051,10 @@
         "09024ccc-0c5f-475e-9457-b7c0d9ed487b",
         "1a5b4dca-0b6f-4cf5-907c-56316bc1bf3d",
         "17k78e20-9358-41c9-923c-fb736d382a12",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "feedbf84-6b99-488c-acc2-71c829aa5ffc",
         "6581d072-105e-4418-827f-bd446d56421b",
         "339353f6-2387-4a45-abe4-7f529d121046",
         "c43e4a30-77cb-48ab-a4dd-93f175c63b57",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "b02aacc0-b073-424e-8298-42b22829ee0a",
         "b4330a05-a843-4bc8-bf9a-cacce50c67f4",
         "331e8ea8-378a-410f-a2e5-ae22f38bb0da",
@@ -53428,7 +53077,6 @@
         "1b8ca024-1d5c-4dec-8995-b1a932b41780",
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "34f95f76-5386-4de7-b824-0d8478470c9d",
         "428256e6-1fac-4f48-a757-df34c2b3336d",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
@@ -53438,7 +53086,7 @@
         "0b15565f-aa9e-48ba-8619-45960f2c314d",
         "89099bee-89e0-4b26-a5f4-165451757743"
       ],
-      "policy_definition_count": 116
+      "policy_definition_count": 111
     },
     {
       "name": "af28bf8b-c669-4dd3-9137-1e68fdc61bd6",
@@ -53533,15 +53181,12 @@
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
         "ea4d6841-2173-4317-9747-ff522a45120f",
         "d38668f5-d155-42c7-ab3d-9b57b50f8fbf",
         "abda6d70-9778-44e7-84a8-06713e6db027",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "b954148f-4c11-4c38-8221-be76711e194a",
         "3ff60f98-7fa4-410a-9f7f-0b00f5afdbdd",
@@ -53565,7 +53210,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 106
+      "policy_definition_count": 103
     },
     {
       "name": "b3fe25eb-cdc6-475f-96a5-04ac270f630d",
@@ -53667,13 +53312,11 @@
         "5744710e-cc2f-4ee8-8809-3b11e89f4bc9",
         "5e1de0e3-42cb-4ebc-a86d-61d0c619ca48",
         "ac4a19c2-fa67-49b4-8ae5-0b2e78c49457",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "c9299215-ae47-4f50-9c54-8a392f68a052",
         "c9d007d0-c057-4772-b18c-01e546713bcd",
         "d0793b48-0edc-4296-a390-4c75d1bdfd71",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
         "82985f06-dc18-4a48-bc1c-b9f4f0098cfe",
         "55615ac9-af46-4a59-874e-391cc3dfb490",
@@ -53691,7 +53334,6 @@
         "41388f1c-2db0-4c25-95b2-35d7f5ccbfa9",
         "b02aacc0-b073-424e-8298-42b22829ee0a",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "82339799-d096-41ae-8538-b108becf0970",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
         "501541f7-f7e7-4cd6-868c-4190fdad3ac9",
@@ -53702,7 +53344,6 @@
         "82067dbb-e53b-4e06-b631-546d197452d9",
         "cee51871-e572-4576-855c-047c820360f0",
         "ff25f3c8-b739-4538-9d07-3d6d25cfb255",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "3a58212a-c829-4f13-9872-6371df2fd0b4",
         "4733ea7b-a883-42fe-8cac-97454c2a9e4a",
         "67121cc7-ff39-4ab8-b7e3-95b84dab487d",
@@ -53729,7 +53370,7 @@
         "fc9b3da7-8347-4380-8e70-0a0361d8dedd",
         "2a7a701e-dff3-4da9-9ec5-42cb98594c0b"
       ],
-      "policy_definition_count": 138
+      "policy_definition_count": 134
     },
     {
       "name": "b6b86da9-e527-49de-ac59-6af0a9db10b8",
@@ -53782,7 +53423,6 @@
         "605dd1c9-db6f-496f-ba7f-841ea3e246e0",
         "499b7900-f44e-40ea-b8d3-2f3cf75f2ca4",
         "a972fe34-7882-4476-87cf-eb9631785fb5",
-        "69d4fcec-8426-426a-ad48-439fd3b14e9e",
         "6af023b1-4841-4b54-8f3d-69caa4e558cb",
         "f55ffc18-72c5-479c-a998-dc6806a6fa89",
         "e9e99d63-621a-4a33-8799-0fb53e43f162",
@@ -53877,7 +53517,7 @@
         "bfc6b185-2af1-4998-a32e-c0144792eeb2",
         "5164fdc7-cfcd-4bd8-a3e9-f4be93166cde"
       ],
-      "policy_definition_count": 139
+      "policy_definition_count": 138
     },
     {
       "name": "b71f6054-d890-4c78-b809-2ae9dc6a0cfc",
@@ -53896,7 +53536,6 @@
         "7698e800-9299-47a6-b3b6-5a0fee576eed",
         "7595c971-233d-4bcf-bd18-596129188c49",
         "58440f8a-10c5-4151-bdce-dfbaad4a20b7",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "1c06e275-d63d-4540-b761-71f364c2111d",
         "b8564268-eb4a-4337-89be-a19db070c59d",
         "9830b652-8523-49cc-b1b3-e17dce1127ca",
@@ -53940,7 +53579,7 @@
         "54e3763b-72a6-4c12-af2e-544b39d6bfee",
         "53ed4ed6-59b1-4f85-b6b3-36178fe76759"
       ],
-      "policy_definition_count": 54
+      "policy_definition_count": 53
     },
     {
       "name": "b8df66eb-3653-44cf-b445-d5b38cc73d20",
@@ -54225,11 +53864,6 @@
         "ef2a8f2a-b3d9-49cd-a8a8-9a3aaaf647d9",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
         "e3905a3c-97e7-0b4f-15fb-465c0927536f",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
         "1f314764-cb73-4fc9-b863-8eca98ac36e9",
         "0a370ff3-6cab-4e85-8995-295fd854c5b8",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
@@ -54282,7 +53916,7 @@
         "4d24b6d4-5e53-4a4f-a7f4-618fa573ee4b",
         "b8dad106-6444-5f55-307e-1e1cc9723e39"
       ],
-      "policy_definition_count": 159
+      "policy_definition_count": 154
     },
     {
       "name": "c4a70814-96be-461c-889f-2b27429120dc",
@@ -54579,6 +54213,19 @@
       "policy_definition_count": 269
     },
     {
+      "name": "c780c8f1-50d5-4e92-a11e-29a658cb248c",
+      "display_name": "[Preview]: Microsoft Foundry hosted agents and network guardrails should meet comprehensive egress restrictions",
+      "description": "Set destination and action restrictions once for network guardrail saves and hosted-agent version creation. A guardrail is a Responsible AI (RAI) policy resource. Adds rewrite-destination and header-credential checks at guardrail save time to the Baseline initiative. Both use the same agent check, which requires an attached, compliant guardrail. Defaults to Audit; assignment effect overrides select Deny without changing runtime mode. Does not create guardrails or revoke running sessions.",
+      "category": "Cognitive Services",
+      "policy_definition_names": [
+        "0cfd954d-079f-447f-91bf-89889e9d1de0",
+        "64a15c51-9797-4d6b-93a5-16b19e7de23b",
+        "29be091c-88f9-419b-8ad9-82ce5dc452d3",
+        "d279dbb1-e60e-4ca0-8c2f-cc7a0f46166b"
+      ],
+      "policy_definition_count": 4
+    },
+    {
       "name": "c7c0ab87-63da-4706-ba95-ff564e38402b",
       "display_name": "[Preview]: Enforce Encryption-in-Transit across Azure Services - HTTPS",
       "description": "Help restrict and audit Azure Services to use HTTPS/SSL",
@@ -54601,10 +54248,9 @@
         "1a5b4dca-0b6f-4cf5-907c-56316bc1bf3d",
         "6164527b-e1ee-4882-8673-572f425f5e0a",
         "ee7495e7-3ba7-40b6-bfee-c29e22cc75d4",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d"
       ],
-      "policy_definition_count": 19
+      "policy_definition_count": 18
     },
     {
       "name": "ca122c06-05f6-4423-9018-ccb523168eb2",
@@ -54737,7 +54383,6 @@
         "eb907f70-7514-460d-92b3-a5ae93b4f917",
         "4fa4b6c0-31ca-4c0d-b10d-24b96f62a751",
         "ee980b6d-0eca-4501-8d54-f6290fd512c3",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "5744710e-cc2f-4ee8-8809-3b11e89f4bc9",
         "9daedab3-fb2d-461e-b861-71790eead4f6",
         "fc5e4038-4584-4632-8c85-c0448d374b2c",
@@ -54747,7 +54392,6 @@
         "bb91dfba-c30d-4263-9add-9c2384e659a6",
         "0e246bcf-5f6f-4f87-bc6f-775d4712c7ea",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "7595c971-233d-4bcf-bd18-596129188c49",
         "e8eef0a8-67cf-4eb4-9386-14b0e78733d4",
@@ -54992,7 +54636,6 @@
         "0a412110-3874-9f22-187a-c7a81c8a6704",
         "178c8b7e-1b6e-4289-44dd-2f1526b678a1",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "82339799-d096-41ae-8538-b108becf0970",
         "bf045164-79ba-4215-8f95-f8048dc1780b",
         "d38fc420-0735-4ef3-ac11-c806f651a570",
@@ -55253,7 +54896,6 @@
         "404c3081-a854-4457-ae30-26a93ef643f9",
         "6d555dd1-86f2-4f1c-8ed7-5abae7c6cbab",
         "a4af4a39-4135-47fb-b175-47fbdf85311d",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "f9d614c5-c173-4d56-95a7-b4437057d193",
@@ -55295,7 +54937,6 @@
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "6fac406b-40ca-413b-bf8e-0bf964659c25",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "295fc8b1-dc9f-4f53-9c61-3f313ceab40a",
         "a1ad735a-e96f-45d2-a7b2-9a4932cab7ec",
         "051cba44-2429-45b9-9649-46cec11c7119",
@@ -55322,7 +54963,6 @@
         "b4ac1030-89c5-4697-8e00-28b5ba6a8811",
         "ea0dfaed-95fb-448c-934e-d6e713ce393d",
         "3a58212a-c829-4f13-9872-6371df2fd0b4",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "4733ea7b-a883-42fe-8cac-97454c2a9e4a",
         "f4b53539-8df9-40e4-86c6-6b607703bd4e",
         "41425d9f-d1a5-499a-9932-f8ed8453932c",
@@ -55362,7 +55002,7 @@
         "c2cb4658-44dc-9d11-3dad-7c6802dd5ba3",
         "20762f1e-85fb-31b0-a600-e833633f10fe"
       ],
-      "policy_definition_count": 708
+      "policy_definition_count": 702
     },
     {
       "name": "d0d5578d-cc08-2b22-31e3-f525374f235a",
@@ -55394,12 +55034,10 @@
         "1c988dd6-ade4-430f-a608-2a3e5b0a6d38",
         "e8eef0a8-67cf-4eb4-9386-14b0e78733d4",
         "ca610c1d-041c-4332-9d88-7ed3094967c7",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "0820b7b9-23aa-4725-a1ce-ae4558f718e5",
         "72650e9f-97bc-4b2a-ab5f-9781a9fcecbc",
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "82339799-d096-41ae-8538-b108becf0970",
         "9daedab3-fb2d-461e-b861-71790eead4f6",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
@@ -55411,7 +55049,6 @@
         "a4af4a39-4135-47fb-b175-47fbdf85311d",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "404c3081-a854-4457-ae30-26a93ef643f9",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "6d555dd1-86f2-4f1c-8ed7-5abae7c6cbab",
         "399b2637-a50f-4f95-96f8-3a145476eb15",
         "0a370ff3-6cab-4e85-8995-295fd854c5b8",
@@ -55420,7 +55057,6 @@
         "45e05259-1eb5-4f70-9574-baf73e9d219b",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
         "037eea7a-bd0a-46c5-9a66-03aea78705d3",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e8f3",
         "41388f1c-2db0-4c25-95b2-35d7f5ccbfa9",
         "f9be5368-9bf5-4b84-9e0a-7850da98bb46",
         "d26f7642-7545-4e18-9b75-8c9bbdee3a9a",
@@ -55443,7 +55079,6 @@
         "0b15565f-aa9e-48ba-8619-45960f2c314d",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
         "6581d072-105e-4418-827f-bd446d56421b",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "2a1a9cdf-e04d-429a-8416-3bfb72a1b26f",
         "9830b652-8523-49cc-b1b3-e17dce1127ca",
         "4b90e17e-8448-49db-875e-bd83fb6f804f",
@@ -55456,7 +55091,6 @@
         "5752e6d6-1206-46d8-8ab1-ecc2f71a8112",
         "6fac406b-40ca-413b-bf8e-0bf964659c25",
         "ba769a63-b8cc-4b2d-abf6-ac33c7204be8",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "1f905d99-2ab7-462c-a6b0-f709acca6c8f",
         "055aa869-bc98-4af8-bafc-23f1ab6ffe2c",
         "7595c971-233d-4bcf-bd18-596129188c49",
@@ -55517,7 +55151,7 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "b2982f36-99f2-4db5-8eff-283140c09693"
       ],
-      "policy_definition_count": 146
+      "policy_definition_count": 140
     },
     {
       "name": "d300338e-65d1-4be3-b18e-fb4ce5715a8f",
@@ -55600,7 +55234,6 @@
         "b4ac1030-89c5-4697-8e00-28b5ba6a8811",
         "ea0dfaed-95fb-448c-934e-d6e713ce393d",
         "3a58212a-c829-4f13-9872-6371df2fd0b4",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "4733ea7b-a883-42fe-8cac-97454c2a9e4a",
         "f4b53539-8df9-40e4-86c6-6b607703bd4e",
         "41425d9f-d1a5-499a-9932-f8ed8453932c",
@@ -55649,7 +55282,6 @@
         "ee980b6d-0eca-4501-8d54-f6290fd512c3",
         "1d84d5fb-01f6-4d12-ba4f-4a26081d403d",
         "37e0d2fe-28a5-43d6-a273-67d37d1f5606",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "8d7e1fde-fe26-4b5f-8108-f8e432cbc2be",
         "1f314764-cb73-4fc9-b863-8eca98ac36e9",
         "5744710e-cc2f-4ee8-8809-3b11e89f4bc9",
@@ -55672,7 +55304,6 @@
         "b0f33259-77d7-4c9e-aac6-3aabcfae693c",
         "a451c1ef-c6ca-483d-87ed-f49761e3ffb5",
         "cb510bfd-1cba-4d9f-a230-cb0976f4bb71",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "0da106f2-4ca3-48e8-bc85-c638fe6aea8f",
         "497dff13-db2a-4c0f-8603-28fa3b331ab6",
         "6e2593d9-add6-4083-9c9b-4b7d2188c899",
@@ -55708,13 +55339,10 @@
         "0e246bcf-5f6f-4f87-bc6f-775d4712c7ea",
         "1c988dd6-ade4-430f-a608-2a3e5b0a6d38",
         "d26f7642-7545-4e18-9b75-8c9bbdee3a9a",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
         "6ba6d016-e7c3-4842-b8f2-4992ebc0d72d",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -56250,7 +55878,7 @@
         "c2cb4658-44dc-9d11-3dad-7c6802dd5ba3",
         "20762f1e-85fb-31b0-a600-e833633f10fe"
       ],
-      "policy_definition_count": 707
+      "policy_definition_count": 701
     },
     {
       "name": "d64f0787-1470-495d-b747-8534ff151e05",
@@ -56405,7 +56033,6 @@
         "6e2593d9-add6-4083-9c9b-4b7d2188c899",
         "0b15565f-aa9e-48ba-8619-45960f2c314d",
         "82339799-d096-41ae-8538-b108becf0970",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
         "0015ea4d-51ff-4ce3-8d8c-f3f8f0179a56",
         "013e242c-8828-4970-87b3-ab247555486d",
@@ -56420,7 +56047,6 @@
         "399b2637-a50f-4f95-96f8-3a145476eb15",
         "4d24b6d4-5e53-4a4f-a7f4-618fa573ee4b",
         "5752e6d6-1206-46d8-8ab1-ecc2f71a8112",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "32e6bbec-16b6-44c2-be37-c5b672d103cf",
         "679da822-78a7-4eff-8fff-a899454a9970",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
@@ -56429,7 +56055,6 @@
         "ee7495e7-3ba7-40b6-bfee-c29e22cc75d4",
         "17k78e20-9358-41c9-923c-fb736d382a12",
         "1fd32ebd-e4c3-4e13-a54a-d7422d4d95f6",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "3a58212a-c829-4f13-9872-6371df2fd0b4",
         "1c30f9cd-b84c-49cc-aa2c-9288447cc3b3",
         "97566dd7-78ae-4997-8b36-1c7bfe0d8121",
@@ -56447,7 +56072,6 @@
         "051cba44-2429-45b9-9649-46cec11c7119",
         "0a370ff3-6cab-4e85-8995-295fd854c5b8",
         "0aa61e00-0a01-4a3c-9945-e93cffedf0e6",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "1f68a601-6e6d-4e42-babf-3f643a047ea2",
         "1f905d99-2ab7-462c-a6b0-f709acca6c8f",
         "1fafeaf6-7927-4059-a50a-8eb2a7a6f2b5",
@@ -56489,7 +56113,6 @@
         "9daedab3-fb2d-461e-b861-71790eead4f6",
         "055aa869-bc98-4af8-bafc-23f1ab6ffe2c",
         "037eea7a-bd0a-46c5-9a66-03aea78705d3",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "0e246bcf-5f6f-4f87-bc6f-775d4712c7ea",
         "1b8ca024-1d5c-4dec-8995-b1a932b41780",
@@ -56518,7 +56141,6 @@
         "9830b652-8523-49cc-b1b3-e17dce1127ca",
         "a049bf77-880b-470f-ba6d-9f21c530cf83",
         "b0f33259-77d7-4c9e-aac6-3aabcfae693c",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "b8564268-eb4a-4337-89be-a19db070c59d",
         "bb91dfba-c30d-4263-9add-9c2384e659a6",
         "ca610c1d-041c-4332-9d88-7ed3094967c7",
@@ -56584,7 +56206,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "b3a22bc9-66de-45fb-98fa-00f5df42f41a",
         "fa498b91-8a7e-4710-9578-da944c68d1fe",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
         "36f0d6bc-a253-4df8-b25b-c3a5023ff443",
         "3aa03346-d8c5-4994-a5bc-7652c2a2aef1",
         "630c64f9-8b6b-4c64-b511-6544ceff6fd6",
@@ -56623,7 +56244,7 @@
         "1b4d1c4e-934c-4703-944c-27c82c06bebb",
         "6b2122c1-8120-4ff5-801b-17625a355590"
       ],
-      "policy_definition_count": 277
+      "policy_definition_count": 270
     },
     {
       "name": "de01d381-bae9-4670-8870-786f89f49e26",
@@ -56668,7 +56289,6 @@
         "237b38db-ca4d-4259-9e47-7882441ca2c0",
         "e71308d3-144b-4262-b144-efdc3cc90517",
         "fc5e4038-4584-4632-8c85-c0448d374b2c",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "d0793b48-0edc-4296-a390-4c75d1bdfd71",
         "af35e2a4-ef96-44e7-a9ae-853dd97032c4",
         "2a1a9cdf-e04d-429a-8416-3bfb72a1b26f",
@@ -56690,7 +56310,6 @@
         "0cfea604-3201-4e14-88fc-fae4c427a6c5",
         "1f314764-cb73-4fc9-b863-8eca98ac36e9",
         "abda6d70-9778-44e7-84a8-06713e6db027",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
         "146412e9-005c-472b-9e48-c87b72ac229e",
         "b0f33259-77d7-4c9e-aac6-3aabcfae693c",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
@@ -56714,7 +56333,6 @@
         "1ee56206-5dd1-42ab-b02d-8aae8b1634ce",
         "72d11df1-dd8a-41f7-8925-b05b960ebafc",
         "009a0c92-f5b4-4776-9b66-4ed2b4775563",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "7595c971-233d-4bcf-bd18-596129188c49",
         "e8eef0a8-67cf-4eb4-9386-14b0e78733d4",
@@ -56740,12 +56358,10 @@
         "617c02be-7f02-4efd-8836-3180d47b6c68",
         "ee7495e7-3ba7-40b6-bfee-c29e22cc75d4",
         "ee8ca833-1583-4d24-837e-96c2af9488a4",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
         "399b2637-a50f-4f95-96f8-3a145476eb15",
         "4d24b6d4-5e53-4a4f-a7f4-618fa573ee4b",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "5b9159ae-1701-4a6f-9a7a-aa9c8ddd0580",
         "67121cc7-ff39-4ab8-b7e3-95b84dab487d",
         "1f905d99-2ab7-462c-a6b0-f709acca6c8f",
@@ -56761,7 +56377,6 @@
         "fbb99e8e-e444-4da0-9ff1-75c92f5a85b2",
         "ca91455f-eace-4f96-be59-e6e2c35b4816",
         "fe83a0eb-a853-422d-aac2-1bffd182c5d0",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "4733ea7b-a883-42fe-8cac-97454c2a9e4a",
         "d9da03a1-f3c3-412a-9709-947156872263",
         "86efb160-8de7-451d-bc08-5d475b0aadae",
@@ -56820,10 +56435,6 @@
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
         "138ff14d-b687-4faa-a81c-898c91a87fa2",
         "b6e2945c-0b7b-40f5-9233-7a5323b5cdc6",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
         "7796937f-307b-4598-941c-67d3a05ebfe7",
         "1a4e592a-6a6e-44a5-9814-e36264ca96e7",
         "c5447c04-a4d7-4ba8-a263-c9ee321a6858",
@@ -56832,14 +56443,12 @@
         "27960feb-a23c-4577-8d36-ef8b5f35e0be",
         "c251913d-7d24-4958-af87-478ed3b9ba41",
         "d550e854-df1a-4de9-bf44-cd894b39a95e",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e8f3",
         "6c53d030-cc64-46f0-906d-2bc061cd1334",
         "e15effd4-2278-4c65-a0da-4d6f6d1890e2",
         "3e596b57-105f-48a6-be97-03e9243bad6e",
         "41388f1c-2db0-4c25-95b2-35d7f5ccbfa9",
         "013e242c-8828-4970-87b3-ab247555486d",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "82339799-d096-41ae-8538-b108becf0970",
         "d38fc420-0735-4ef3-ac11-c806f651a570",
         "89099bee-89e0-4b26-a5f4-165451757743",
@@ -56968,7 +56577,6 @@
         "bd78111f-4953-4367-9fd5-7e08808b54bf",
         "d46c275d-1680-448d-b2ec-e495a3b6cc89",
         "3375856c-3824-4e0e-ae6a-79e011dd4c47",
-        "3c14b034-bcb6-4905-94e7-5b8e98a47b65",
         "dfbd9a64-6114-48de-a47d-90574dc2e489",
         "f2143251-70de-4e81-87a8-36cee5a2f29d",
         "1bc02227-0cb6-4e11-8f53-eb0b22eab7e8",
@@ -57062,7 +56670,7 @@
         "46aa9b05-0e60-4eae-a88b-1e9d374fa515",
         "1d478a74-21ba-4b9f-9d8f-8e6fced0eec5"
       ],
-      "policy_definition_count": 413
+      "policy_definition_count": 400
     },
     {
       "name": "e0d47b75-5d99-442a-9d60-07f2595ab095",
@@ -57100,7 +56708,6 @@
         "438c38d2-3772-465a-a9cc-7a6666a275ce",
         "95bccee9-a7f8-4bec-9ee9-62c3473701fc",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "3ff60f98-7fa4-410a-9f7f-0b00f5afdbdd",
         "0fea8f8a-4169-495d-8307-30ec335f387d",
@@ -57166,7 +56773,6 @@
         "9daedab3-fb2d-461e-b861-71790eead4f6",
         "0d04cb93-a0f1-2f4b-4b1b-a72a1b510d08",
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
         "f655e522-adff-494d-95c2-52d4f6d56a42",
         "98728c90-32c7-4049-8429-847dc0f4fe37",
@@ -57174,12 +56780,10 @@
         "2158ddbe-fefa-408e-b43f-d4faef8ff3b8",
         "d26f7642-7545-4e18-9b75-8c9bbdee3a9a",
         "146412e9-005c-472b-9e48-c87b72ac229e",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "81e74cea-30fd-40d5-802f-d72103c2aaaa",
         "47031206-ce96-41f8-861b-6a915f3de284",
         "3dc5edcd-002d-444c-b216-e123bbfa37c0",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "f4b53539-8df9-40e4-86c6-6b607703bd4e",
         "0aa61e00-0a01-4a3c-9945-e93cffedf0e6",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
@@ -57258,7 +56862,6 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "0a412110-3874-9f22-187a-c7a81c8a6704",
         "82339799-d096-41ae-8538-b108becf0970",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "7698e800-9299-47a6-b3b6-5a0fee576eed",
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
         "ef2a8f2a-b3d9-49cd-a8a8-9a3aaaf647d9",
@@ -57286,7 +56889,7 @@
         "1dc2fc00-2245-4143-99f4-874c937f13ef",
         "4f4f78b8-e367-4b10-a341-d9a4ad5cf1c7"
       ],
-      "policy_definition_count": 215
+      "policy_definition_count": 210
     },
     {
       "name": "e20d08c5-6d64-656d-6465-ce9e37fd0ebc",
@@ -57412,8 +57015,6 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "d8cf8476-a2ec-4916-896e-992351803c44",
@@ -57453,7 +57054,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 145
+      "policy_definition_count": 143
     },
     {
       "name": "e3ec7e09-768c-4b64-882c-fcada3772047",
@@ -57518,7 +57119,6 @@
         "ebaf4f25-a4e8-415f-86a8-42d9155bef0b",
         "295fc8b1-dc9f-4f53-9c61-3f313ceab40a",
         "3a58212a-c829-4f13-9872-6371df2fd0b4",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "413923f0-ff16-41ae-8583-90c5c5d9fa8f",
         "6599ab01-29bc-4852-a6f5-de9e2151714a",
         "ddcf4b94-9dfa-4a80-aca6-22bb654fde72",
@@ -57748,14 +57348,11 @@
         "0da106f2-4ca3-48e8-bc85-c638fe6aea8f",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
         "2b9ad585-36bc-4615-b300-fd4435808332",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "82339799-d096-41ae-8538-b108becf0970",
         "91a78b24-f231-4a8a-8da9-02c35b2b6510",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "f9d614c5-c173-4d56-95a7-b4437057d193",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "7595c971-233d-4bcf-bd18-596129188c49",
         "89099bee-89e0-4b26-a5f4-165451757743",
@@ -57782,8 +57379,6 @@
         "564feb30-bf6a-4854-b4bb-0d2d2d1e6c66",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "2154edb9-244f-4741-9970-660785bccdaa",
         "55615ac9-af46-4a59-874e-391cc3dfb490",
         "a6abeaec-4d90-4a02-805f-6b26c4d3fbe9",
@@ -57832,7 +57427,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "b3a22bc9-66de-45fb-98fa-00f5df42f41a",
         "146412e9-005c-472b-9e48-c87b72ac229e",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
         "78215662-041e-49ed-a9dd-5385911b3a1f",
         "0c28c3fb-c244-42d5-a9bf-f35f2999577b",
         "2158ddbe-fefa-408e-b43f-d4faef8ff3b8",
@@ -58156,11 +57750,9 @@
         "a1817ec0-a368-432a-8057-8371e17ac6ee",
         "cfb11c26-f069-4c14-8e36-56c394dae5af",
         "d9f1f9a9-8795-49f9-9e7b-e11db14caeb2",
-        "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
         "d38fc420-0735-4ef3-ac11-c806f651a570",
         "dfbd9a64-6114-48de-a47d-90574dc2e489",
         "3375856c-3824-4e0e-ae6a-79e011dd4c47",
-        "3c14b034-bcb6-4905-94e7-5b8e98a47b65",
         "bf045164-79ba-4215-8f95-f8048dc1780b",
         "c9d007d0-c057-4772-b18c-01e546713bcd",
         "92a89a79-6c52-4a7e-a03f-61306fc49312",
@@ -58177,21 +57769,20 @@
         "ee8a7be2-e9b5-47b9-9d37-d9b141ea78a4",
         "b66ab71c-582d-4330-adfd-ac162e78691e"
       ],
-      "policy_definition_count": 715
+      "policy_definition_count": 706
     },
     {
       "name": "e77fc0b3-f7e9-4c58-bc13-cb753ed8e46e",
       "display_name": "Configure Advanced Threat Protection to be enabled on open-source relational databases",
-      "description": "Enable Advanced Threat Protection on your non-Basic tier open-source relational databases to detect anomalous activities indicating unusual and potentially harmful attempts to access or exploit databases. See https://aka.ms/AzDforOpenSourceDBsDocu.",
+      "description": "Enable Advanced Threat Protection on your non-Basic tier open-source relational databases to detect anomalous activities indicating unusual and potentially harmful attempts to access or exploit databases. Cloud-specific versions of this initiative that only target Azure Database for PostgreSQL single server are deprecated because that service is retired; assign the equivalent PostgreSQL flexible server policies instead. See https://aka.ms/AzDforOpenSourceDBsDocu.",
       "category": "Security Center",
       "policy_definition_names": [
-        "db048e65-913c-49f9-bb5f-1084184671d3",
         "80ed5239-4122-41ed-b54a-6f1fa7552816",
         "a6cf7411-da9e-49e2-aec0-cba0250eaf8c",
         "2a6ae02f-7590-40d7-88ba-b18e205a32fd",
         "3d5ed4c2-5e50-4c76-932b-8982691b68ae"
       ],
-      "policy_definition_count": 5
+      "policy_definition_count": 4
     },
     {
       "name": "e95f5a9f-57ad-4d03-bb0b-b1d16db93693",
@@ -58257,7 +57848,6 @@
         "b4ac1030-89c5-4697-8e00-28b5ba6a8811",
         "ea0dfaed-95fb-448c-934e-d6e713ce393d",
         "3a58212a-c829-4f13-9872-6371df2fd0b4",
-        "24fba194-95d6-48c0-aea7-f65bf859c598",
         "4733ea7b-a883-42fe-8cac-97454c2a9e4a",
         "f4b53539-8df9-40e4-86c6-6b607703bd4e",
         "41425d9f-d1a5-499a-9932-f8ed8453932c",
@@ -58306,7 +57896,6 @@
         "ee980b6d-0eca-4501-8d54-f6290fd512c3",
         "1d84d5fb-01f6-4d12-ba4f-4a26081d403d",
         "37e0d2fe-28a5-43d6-a273-67d37d1f5606",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "8d7e1fde-fe26-4b5f-8108-f8e432cbc2be",
         "1f314764-cb73-4fc9-b863-8eca98ac36e9",
         "5744710e-cc2f-4ee8-8809-3b11e89f4bc9",
@@ -58329,7 +57918,6 @@
         "b0f33259-77d7-4c9e-aac6-3aabcfae693c",
         "a451c1ef-c6ca-483d-87ed-f49761e3ffb5",
         "cb510bfd-1cba-4d9f-a230-cb0976f4bb71",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "0da106f2-4ca3-48e8-bc85-c638fe6aea8f",
         "497dff13-db2a-4c0f-8603-28fa3b331ab6",
         "6e2593d9-add6-4083-9c9b-4b7d2188c899",
@@ -58365,13 +57953,10 @@
         "0e246bcf-5f6f-4f87-bc6f-775d4712c7ea",
         "1c988dd6-ade4-430f-a608-2a3e5b0a6d38",
         "d26f7642-7545-4e18-9b75-8c9bbdee3a9a",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
         "6ba6d016-e7c3-4842-b8f2-4992ebc0d72d",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -58838,7 +58423,7 @@
         "c2cb4658-44dc-9d11-3dad-7c6802dd5ba3",
         "20762f1e-85fb-31b0-a600-e833633f10fe"
       ],
-      "policy_definition_count": 638
+      "policy_definition_count": 632
     },
     {
       "name": "ea051ed8-5972-4f02-8879-5a154fa519f1",
@@ -58948,7 +58533,6 @@
         "c9299215-ae47-4f50-9c54-8a392f68a052",
         "d9844e8a-1437-4aeb-a32c-0c992f056095",
         "5e1de0e3-42cb-4ebc-a86d-61d0c619ca48",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "0e7849de-b939-4c50-ab48-fc6b0f5eeba2",
         "2d6830fb-07eb-48e7-8c4d-2a442b35f0fb",
         "d82101f3-f3ce-4fc5-8708-4c09f4009546",
@@ -58969,7 +58553,7 @@
         "b2982f36-99f2-4db5-8eff-283140c09693",
         "38d8df46-cf4e-4073-8e03-48c24b29de0d"
       ],
-      "policy_definition_count": 34
+      "policy_definition_count": 33
     },
     {
       "name": "f15f4d95-c59c-4395-9317-be6978d0743f",
@@ -59017,7 +58601,6 @@
         "a1ad735a-e96f-45d2-a7b2-9a4932cab7ec",
         "6fac406b-40ca-413b-bf8e-0bf964659c25",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "051cba44-2429-45b9-9649-46cec11c7119",
         "c42dee8c-0202-4a12-bd8e-3e171cbf64dd",
         "14961b63-a1eb-4378-8725-7e84ca8db0e6",
@@ -59033,7 +58616,7 @@
         "ea4d0edd-1555-4917-8d8f-042f98fa6a0e",
         "e1d59f09-0884-4a5b-80cc-5ec5ed5cb984"
       ],
-      "policy_definition_count": 55
+      "policy_definition_count": 54
     },
     {
       "name": "f1fe6a81-eee9-47b8-9f7f-80685141209e",
@@ -59092,7 +58675,6 @@
         "5450f5bd-9c72-4390-a9c4-a7aba4edfdd2",
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
         "1221c620-d201-468c-81e7-2817e6107e84",
@@ -59150,8 +58732,6 @@
         "95bccee9-a7f8-4bec-9ee9-62c3473701fc",
         "fdccbe47-f3e3-4213-ad5d-ea459b2fa077",
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "7bdb79ea-16b8-453e-4ca4-ad5b16012414",
         "d8cf8476-a2ec-4916-896e-992351803c44",
@@ -59171,7 +58751,7 @@
         "21a6bc25-125e-4d13-b82d-2e19b7208ab7",
         "1bc02227-0cb6-4e11-8f53-eb0b22eab7e8"
       ],
-      "policy_definition_count": 91
+      "policy_definition_count": 88
     },
     {
       "name": "f58a876c-ec25-417e-9634-58d2a93e3fe2",
@@ -59305,7 +58885,6 @@
         "33936777-f2ac-45aa-82ec-07958ec9ade4",
         "83a214f7-d01a-484b-91a9-ed54470c9a6a",
         "3ac7c827-eea2-4bde-acc7-9568cd320efa",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
         "0fdf0491-d080-4575-b627-ad0e843cba0f",
         "afe0c3be-ba3b-4544-ba52-0c99672a8ad6",
@@ -59404,7 +58983,6 @@
         "34f95f76-5386-4de7-b824-0d8478470c9d",
         "8ac833bd-f505-48d5-887e-c993a1d3eea0",
         "a6fb4358-5bf4-4ad7-ba82-2cd2f41ce5e9",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "ac01ad65-10e5-46df-bdd9-6b0cad13e1d2",
         "7926a6d1-b268-4586-8197-e8ae90c877d7",
         "82067dbb-e53b-4e06-b631-546d197452d9",
@@ -59424,8 +59002,6 @@
         "057ef27e-665e-4328-8ea3-04b3122bd9fb",
         "d31e5c31-63b2-4f12-887b-e49456834fa1",
         "0e6763cc-5078-4e64-889d-ff4d9a839047",
-        "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "12430be1-6cc8-4527-a9a8-e3d38f250096",
         "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
         "7bdb79ea-16b8-453e-4ca4-ad5b16012414",
@@ -59438,7 +59014,6 @@
         "abda6d70-9778-44e7-84a8-06713e6db027",
         "090c7b07-b4ed-4561-ad20-e9075f3ccaff",
         "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
         "c95c74d9-38fe-4f0d-af86-0c7d626a315c",
         "0a1302fb-a631-4106-9753-f3d494733990",
@@ -59471,7 +59046,7 @@
         "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
         "9f061a12-e40d-4183-a00e-171812443373"
       ],
-      "policy_definition_count": 189
+      "policy_definition_count": 184
     },
     {
       "name": "f9c0485f-da8e-43b5-961e-58ebd54b907c",
@@ -59482,9 +59057,7 @@
         "22bee202-a82f-4305-9a2a-6d7f44d4dedb",
         "404c3081-a854-4457-ae30-26a93ef643f9",
         "ee7495e7-3ba7-40b6-bfee-c29e22cc75d4",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "0564d078-92f5-4f97-8398-b9f58a51f70b",
         "0a1302fb-a631-4106-9753-f3d494733990",
         "7595c971-233d-4bcf-bd18-596129188c49",
         "399b2637-a50f-4f95-96f8-3a145476eb15",
@@ -59530,10 +59103,8 @@
         "af99038c-02fd-4a2f-ac24-386b62bf32de",
         "013e242c-8828-4970-87b3-ab247555486d",
         "0ec47710-77ff-4a3d-9181-6aa50af424d0",
-        "48af4db5-9b8b-401c-8e74-076be876a430",
         "82339799-d096-41ae-8538-b108becf0970",
         "83cef61d-dbd1-4b20-a4fc-5fbc7da10833",
-        "18adea5e-f416-4d0f-8aa8-d24321e3e274",
         "5b9159ae-1701-4a6f-9a7a-aa9c8ddd0580",
         "67121cc7-ff39-4ab8-b7e3-95b84dab487d",
         "1f905d99-2ab7-462c-a6b0-f709acca6c8f",
@@ -59610,11 +59181,9 @@
         "2f080164-9f4d-497e-9db6-416dc9f7b48a",
         "d550e854-df1a-4de9-bf44-cd894b39a95e",
         "3e596b57-105f-48a6-be97-03e9243bad6e",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
-        "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
         "c251913d-7d24-4958-af87-478ed3b9ba41"
       ],
-      "policy_definition_count": 134
+      "policy_definition_count": 128
     },
     {
       "name": "fe7782e4-6ff3-4e39-8d8a-64b6f7b82c85",
@@ -59629,7 +59198,6 @@
         "a4af4a39-4135-47fb-b175-47fbdf85311d",
         "404c3081-a854-4457-ae30-26a93ef643f9",
         "e802a67a-daf5-4436-9ea6-f6d821dd0c5d",
-        "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
         "1b8ca024-1d5c-4dec-8995-b1a932b41780",
         "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
         "b8689b2e-4308-a58b-a0b4-6f3343a000df",
@@ -59649,15 +59217,14 @@
         "399b2637-a50f-4f95-96f8-3a145476eb15",
         "06a78e20-9358-41c9-923c-fb736d382a4d",
         "171e377b-5224-4a97-1eaa-62a3b5231dac",
-        "b52376f7-9612-48a1-81cd-1ffe4b61032c",
         "22730e10-96f6-4aac-ad84-9383d35b5917",
         "e2c1c086-2d84-4019-bff3-c44ccd95113c",
         "b954148f-4c11-4c38-8221-be76711e194a"
       ],
-      "policy_definition_count": 31
+      "policy_definition_count": 29
     }
   ],
-  "deprecated_count": 386,
+  "deprecated_count": 403,
   "deprecated": [
     {
       "name": "001802d1-4969-4c82-a700-c29c6c6f9bbd",
@@ -59682,6 +59249,10 @@
     {
       "name": "053d3325-282c-4e5c-b944-24faffd30d77",
       "display_name": "[Deprecated]: Deploy Log Analytics extension for Linux VMs. See deprecation notice below"
+    },
+    {
+      "name": "0564d078-92f5-4f97-8398-b9f58a51f70b",
+      "display_name": "[Deprecated]: Private endpoint should be enabled for PostgreSQL servers"
     },
     {
       "name": "057d6cfe-9c4f-4a6d-bc60-14420ea1f1a9",
@@ -59820,6 +59391,10 @@
       "display_name": "[Deprecated]: Deploy associations for a managed application"
     },
     {
+      "name": "18adea5e-f416-4d0f-8aa8-d24321e3e274",
+      "display_name": "[Deprecated]: PostgreSQL servers should use customer-managed keys to encrypt data at rest"
+    },
+    {
       "name": "19dd1db6-f442-49cf-a838-b0786b4401ef",
       "display_name": "[Deprecated]: App Service apps should have Client Certificates (Incoming client certificates) enabled"
     },
@@ -59894,6 +59469,10 @@
     {
       "name": "24dde96d-f0b1-425e-884f-4a1421e2dcdc",
       "display_name": "[Deprecated]: Show audit results from Windows VMs that do not have a maximum password age of 70 days"
+    },
+    {
+      "name": "24fba194-95d6-48c0-aea7-f65bf859c598",
+      "display_name": "[Deprecated]: Infrastructure encryption should be enabled for Azure Database for PostgreSQL servers"
     },
     {
       "name": "25dee3db-6ce0-4c02-ab5d-245887b24077",
@@ -60036,6 +59615,10 @@
       "display_name": "[Deprecated]: Deploy - Configure Dependency agent to be enabled on Windows virtual machine scale sets"
     },
     {
+      "name": "3c14b034-bcb6-4905-94e7-5b8e98a47b65",
+      "display_name": "[Deprecated]: PostgreSQL server should use a virtual network service endpoint"
+    },
+    {
       "name": "3c1b3629-c8f8-4bf6-862c-037cb9094038",
       "display_name": "[Deprecated]: Deploy - Configure Log Analytics extension to be enabled on Windows virtual machine scale sets"
     },
@@ -60046,6 +59629,10 @@
     {
       "name": "3d7b154e-2700-4c8c-9e46-cb65ac1578c2",
       "display_name": "[Deprecated]: Show audit results from Windows VMs configurations in 'Security Options - Devices'"
+    },
+    {
+      "name": "3d7d0cc7-bd72-4f41-bf55-0be57faa3883",
+      "display_name": "[Deprecated]: Enable logging by category group for microsoft.dbforpostgresql/servers to Event Hub"
     },
     {
       "name": "3d8640fc-63f6-4734-8dcb-cfd3d8c78f38",
@@ -60108,6 +59695,10 @@
       "display_name": "[Deprecated]: Audit IP restrictions configuration for an API App"
     },
     {
+      "name": "48af4db5-9b8b-401c-8e74-076be876a430",
+      "display_name": "[Deprecated]: Geo-redundant backup should be enabled for Azure Database for PostgreSQL"
+    },
+    {
       "name": "498b810c-59cd-4222-9338-352ba146ccf3",
       "display_name": "[Deprecated]: Deploy prerequisites to audit Windows VMs configurations in 'Security Options - Audit'"
     },
@@ -60130,6 +59721,10 @@
     {
       "name": "52630df9-ca7e-442b-853b-c6ce548b31a2",
       "display_name": "[Deprecated]: Azure Web PubSub Service should use private link"
+    },
+    {
+      "name": "5345bb39-67dc-4960-a1bf-427e16b9a0bd",
+      "display_name": "[Deprecated]: Connection throttling should be enabled for PostgreSQL database servers"
     },
     {
       "name": "53503636-bcc9-4748-9663-5348217f160f",
@@ -60298,6 +59893,10 @@
     {
       "name": "69af7d4a-7b18-4044-93a9-2651498ef203",
       "display_name": "[Deprecated]: Configure Log Analytics extension on Azure Arc enabled Windows servers"
+    },
+    {
+      "name": "69d4fcec-8426-426a-ad48-439fd3b14e9e",
+      "display_name": "[Deprecated]: Enable logging by category group for microsoft.dbforpostgresql/servers to Storage"
     },
     {
       "name": "6a7a2bcf-f9be-4e35-9734-4f9657a70f1d",
@@ -60756,6 +60355,14 @@
       "display_name": "[Deprecated]: A security contact phone number should be provided for your subscription"
     },
     {
+      "name": "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
+      "display_name": "[Deprecated]: A Microsoft Entra administrator should be provisioned for PostgreSQL servers"
+    },
+    {
+      "name": "b52376f7-9612-48a1-81cd-1ffe4b61032c",
+      "display_name": "[Deprecated]: Public network access should be disabled for PostgreSQL servers"
+    },
+    {
       "name": "b607c5de-e7d9-4eee-9e5c-83f1bcee4fa0",
       "display_name": "[Deprecated]: Diagnostic logs in App Services should be enabled"
     },
@@ -60786,6 +60393,10 @@
     {
       "name": "bbcdd8fa-b600-4ee3-85b8-d184e3339652",
       "display_name": "[Deprecated]: Deploy prerequisites to audit Windows VMs configurations in 'Security Options - Microsoft Network Client'"
+    },
+    {
+      "name": "bbdbb83b-cbfe-49f7-b7d1-1126630a68b7",
+      "display_name": "[Deprecated]: Enable logging by category group for microsoft.dbforpostgresql/servers to Log Analytics"
     },
     {
       "name": "bc0378bb-d7ab-4614-a0f6-5a6e3f02d644",
@@ -60944,6 +60555,10 @@
       "display_name": "[Deprecated]: Configure supported Windows Arc machines to automatically install the Azure Security agent"
     },
     {
+      "name": "d158790f-bfb0-486c-8631-2dc6b4e8e6af",
+      "display_name": "[Deprecated]: Enforce SSL connection should be enabled for PostgreSQL database servers"
+    },
+    {
       "name": "d1cb47db-b7a1-4c46-814e-aad1c0e84f3c",
       "display_name": "[Deprecated]: Audit Function Apps that are not using custom domains"
     },
@@ -60982,6 +60597,10 @@
     {
       "name": "dacf07fa-0eea-4486-80bc-b93fae88ac40",
       "display_name": "[Deprecated]: Connection throttling should be enabled for PostgreSQL flexible servers"
+    },
+    {
+      "name": "db048e65-913c-49f9-bb5f-1084184671d3",
+      "display_name": "[Deprecated]: Configure Advanced Threat Protection to be enabled on Azure database for PostgreSQL servers"
     },
     {
       "name": "dd2ea520-6b06-45c3-806e-ea297c23e06a",
@@ -61090,6 +60709,22 @@
     {
       "name": "eb4d34ab-0929-491c-bbf3-61e13da19f9a",
       "display_name": "[Deprecated]: App Service Environment should be provisioned with latest versions"
+    },
+    {
+      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e43d",
+      "display_name": "[Deprecated]: Log checkpoints should be enabled for PostgreSQL database servers"
+    },
+    {
+      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e442",
+      "display_name": "[Deprecated]: Log connections should be enabled for PostgreSQL database servers"
+    },
+    {
+      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e446",
+      "display_name": "[Deprecated]: Disconnections should be logged for PostgreSQL database servers."
+    },
+    {
+      "name": "eb6f77b9-bd53-4e35-a23d-7f65d5f0e8f3",
+      "display_name": "[Deprecated]: Log duration should be enabled for PostgreSQL database servers"
     },
     {
       "name": "ebb62a0c-3560-49e1-89ed-27e074e9f8ad",
